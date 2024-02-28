@@ -20248,7 +20248,7 @@ CMD:buy(playerid, params[])
     else if((id = Vending_GetInside(playerid)) != INVALID_VENDING_ID)
     {
         if(Vending_GetCount(playerid) >= MAX_OWNABLE_VENDING)
-            return SendErrorMessage(playerid, "You can only own %d vending machine at a time.", MAX_OWNABLE_VENDING);
+            return SendErrorMessage(playerid, "You can only own %d vending machine.", MAX_OWNABLE_VENDING);
 
         new
             after_inflation = Economy_GetAmountAfterInflation(VendingData[id][vendPrice])
