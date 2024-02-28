@@ -5,7 +5,7 @@
 
 new ApartmentLux_World[MAX_APARTMENT_VIRTUAL_WORLD+1] = {1, 2, ...};
 
-ApartLux_CreateDynamicObject(modelid, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz, worldid = -1, interiorid = -1, playerid = -1, Float:streamdistance = STREAMER_OBJECT_SD, Float:drawdistance = STREAMER_OBJECT_DD)
+stock ApartLux_CreateDynamicObject(modelid, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz, worldid = -1, interiorid = -1, playerid = -1, Float:streamdistance = STREAMER_OBJECT_SD, Float:drawdistance = STREAMER_OBJECT_DD)
 {
     #pragma unused worldid
     #pragma unused interiorid

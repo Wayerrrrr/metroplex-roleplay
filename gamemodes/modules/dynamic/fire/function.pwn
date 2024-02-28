@@ -97,7 +97,7 @@ Fire_Sync(index)
 	return 1;
 }
 
-Fire_Save(index)
+stock Fire_Save(index)
 {
 	if(Fire_IsExists(index))
 	{

@@ -467,7 +467,7 @@ Economy_RequestSupply(amount)
   return amount;
 }
 
-Economy_SetSalesTaxRate(rate)
+stock Economy_SetSalesTaxRate(rate)
 {
   if (!Economy_IsLoaded())
   {

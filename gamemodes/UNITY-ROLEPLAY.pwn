@@ -1094,7 +1094,7 @@ stock Float:DistanceCameraTargetToLocation(Float:fCameraX, Float:fCameraY, Float
     return floatsqroot((fX - fObjectX) * (fX - fObjectX) + (fY - fObjectY) * (fY - fObjectY) + (fZ - fObjectZ) * (fZ - fObjectZ));
 }
 
-IsPlayerAimingAt(playerid, Float:x, Float:y, Float:z, Float:radius)
+stock IsPlayerAimingAt(playerid, Float:x, Float:y, Float:z, Float:radius)
 {
     new Float:cx,Float:cy,Float:cz,Float:fx,Float:fy,Float:fz;
     GetPlayerCameraPos(playerid, cx, cy, cz);
@@ -3454,7 +3454,7 @@ PickupItem(playerid, itemid)
     return 1;
 }*/
 
-Faction_GetSQLIDByIndex(index)
+stock Faction_GetSQLIDByIndex(index)
 {
     if (index < 0 || index > (MAX_FACTIONS - 1))
     {
@@ -13153,8 +13153,16 @@ timer PublishAdvertisement[1000](playerid)
     if(SQL_IsCharacterLogged(playerid))
     {
         foreach (new i : Player) if(!PlayerData[i][pDisableBC])  {
-            SendClientMessageEx(i, COLOR_WHITE, ""GREEN_4"[Advertisement: "YELLOW"%s"GREEN_4" ]", PlayerData[playerid][pAdvertise]);
-            SendClientMessageEx(i, COLOR_WHITE, ""GREEN_4"[Contact Info: "RED"%s"GREEN_4"]-[Ph: "RED"%d"GREEN_4"]", NormalName(playerid), PlayerData[playerid][pPhone]);
+            if(strlen(PlayerData[playerid][pAdvertise]) > 64)
+            {
+                SendClientMessageEx(i, COLOR_WHITE, ""GREEN_4"[Advertisement] %.64s ..", PlayerData[playerid][pAdvertise]);
+                SendClientMessageEx(i, COLOR_WHITE, ""GREEN_4"[Advertisement] .. %s | [PH: %d]", PlayerData[playerid][pAdvertise][64], PlayerData[playerid][pPhone]);
+            }
+            else
+            {
+                SendClientMessageEx(i, COLOR_WHITE, ""GREEN_4"[Advertisement] %s | [PH: %d]", PlayerData[playerid][pAdvertise], PlayerData[playerid][pPhone]);
+                //SendClientMessageEx(i, COLOR_WHITE, ""GREEN_4"[Contact Info: "RED"%s"GREEN_4"]-[Ph: "RED"%d"GREEN_4"]", NormalName(playerid), PlayerData[playerid][pPhone]);
+            }
         }
 
         PlayerData[playerid][pPlaceAd] = 0;
