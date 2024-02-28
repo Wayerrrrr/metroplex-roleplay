@@ -15588,19 +15588,15 @@ static LoadGlobalTextdraws()
     TextDrawSetShadow(gServerTextdraws[1], 0);
 
     //  Server watermark
- 	gServerTextdraws[2] = TextDrawCreate(554.000000, 3.000000, "~b~~h~~h~Metroplex_~w~Roleplay");
-	TextDrawFont(gServerTextdraws[2], 1);
-	TextDrawLetterSize(gServerTextdraws[2], 0.366665, 1.700000);
-	TextDrawTextSize(gServerTextdraws[2], 400.000000, 191.500000);
-	TextDrawSetOutline(gServerTextdraws[2], 1);
-	TextDrawSetShadow(gServerTextdraws[2], 0);
-	TextDrawAlignment(gServerTextdraws[2], 2);
-	TextDrawColor(gServerTextdraws[2], -1);
-	TextDrawBackgroundColor(gServerTextdraws[2], 255);
-	TextDrawBoxColor(gServerTextdraws[2], 50);
-	TextDrawUseBox(gServerTextdraws[2], 0);
-	TextDrawSetProportional(gServerTextdraws[2], 1);
-	TextDrawSetSelectable(gServerTextdraws[2], 0);
+ 	gServerTextdraws[2] = TextDrawCreate(270.000, 5.000, sprintf("~p~Metroplex Roleplay~w~ - %s", SERVER_REVISION));
+    TextDrawLetterSize(gServerTextdraws[2], 0.200, 1.099);
+    TextDrawAlignment(gServerTextdraws[2], 1);
+    TextDrawColor(gServerTextdraws[2], -1);
+    TextDrawSetShadow(gServerTextdraws[2], 1);
+    TextDrawSetOutline(gServerTextdraws[2], 1);
+    TextDrawBackgroundColor(gServerTextdraws[2], 150);
+    TextDrawFont(gServerTextdraws[2], 1);
+    TextDrawSetProportional(gServerTextdraws[2], 1);
 
     //Login Textdraws
     gLoginTextdraws = TextDrawCreate(273.500000, 78.249641, "mdl-2001:logo_uog");
