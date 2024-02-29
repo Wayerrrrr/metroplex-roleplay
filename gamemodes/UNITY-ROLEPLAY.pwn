@@ -11300,7 +11300,6 @@ Aksesoris_Create(playerid, model, name[])
 /*==============================================================================
     Function List
 ==============================================================================*/
-
 Function:WeaponNoReloadHack(playerid, weaponid, reloadtime)
 {
     if(SQL_IsCharacterLogged(playerid))
@@ -11313,6 +11312,12 @@ Function:WeaponNoReloadHack(playerid, weaponid, reloadtime)
             KickEx(playerid);
         }
     }
+    return 1;
+}
+
+Funtion:Tes()
+{
+
     return 1;
 }
 

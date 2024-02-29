@@ -11,7 +11,7 @@ CMD:startfarming(playerid, params[])
     new vehicleid = GetPlayerVehicleID(playerid);
 
     if(GetVehicleModel(vehicleid) != 531)
-        return SendErrorMessage(playerid, "Ini bukan kendaraan traktor!");
+        return SendErrorMessage(playerid, "Kendaraan ini tidak dapat digunakan untuk farmer job");
 
     Player_IsFarming[playerid] = true;
 
