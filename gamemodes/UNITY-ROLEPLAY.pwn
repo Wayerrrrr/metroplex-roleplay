@@ -11315,12 +11315,6 @@ Function:WeaponNoReloadHack(playerid, weaponid, reloadtime)
     return 1;
 }
 
-Funtion:Tes()
-{
-
-    return 1;
-}
-
 Function:OnWeaponHack(playerid, weaponid, ammo)
 {
     if(SQL_IsCharacterLogged(playerid))
