@@ -4107,6 +4107,9 @@ Function:Business_Load()
         BusinessData[i][bizCargo] = cache_get_field_int(i, "bizCargo");
         BusinessData[i][bizWarn] = cache_get_field_int(i, "bizWarn");
         BusinessData[i][bizDurability] = cache_get_field_int(i, "bizDurability");
+        BusinessData[i][bizPointPos][0] = cache_get_field_float(i, "bizPointX");
+        BusinessData[i][bizPointPos][1] = cache_get_field_float(i, "bizPointY");
+        BusinessData[i][bizPointPos][2] = cache_get_field_float(i, "bizPointZ");
 
         for (new j = 0; j < 20; j ++)
         {
@@ -6769,6 +6772,12 @@ Business_Save(bizid)
     for (new i = 0; i < 20; i ++) {
         format(query, sizeof(query), "%s, `bizPrice%d` = '%d'", query, i + 1, BusinessData[bizid][bizPrices][i]);
     }
+    format(query, sizeof(query), "%s, `bizPointX` = '%.4f', `bizPointY` = '%.4f', `bizPointZ` = '%.4f'",
+        query,
+        BusinessData[bizid][bizPointPos][0],
+        BusinessData[bizid][bizPointPos][1],
+        BusinessData[bizid][bizPointPos][2]
+    );
     format(query, sizeof(query), "%s, `bizSpawnX` = '%.4f', `bizSpawnY` = '%.4f', `bizSpawnZ` = '%.4f', `bizSpawnA` = '%.4f', `bizDeliverX` = '%.4f', `bizDeliverY` = '%.4f', `bizDeliverZ` = '%.4f', `bizShipment` = '%d', `bizCargo`='%d', `bizWarn`='%d', `bizDurability`='%d' WHERE `bizID` = '%d'",
         query,
         BusinessData[bizid][bizSpawn][0],
@@ -6832,6 +6841,12 @@ Business_Refresh(bizid)
         if(IsValidDynamicPickup(BusinessData[bizid][bizDeliverPickup]))
             DestroyDynamicPickup(BusinessData[bizid][bizDeliverPickup]);
 
+        if(IsValidDynamic3DTextLabel(BusinessData[bizid][bizPointText3D]))
+            DestroyDynamic3DTextLabel(BusinessData[bizid][bizPointText3D]);
+
+        if(IsValidDynamicPickup(BusinessData[bizid][bizPointPickup]))
+            DestroyDynamicPickup(BusinessData[bizid][bizPointPickup]);
+
         static
             string[225];
 
@@ -6860,6 +6875,12 @@ Business_Refresh(bizid)
                 format(string, sizeof(string), "%s\n\n{AAC4E5}Delivery Point", BusinessData[bizid][bizName]);
                 BusinessData[bizid][bizDeliverPickup] = CreateDynamicPickup(1239, 23, BusinessData[bizid][bizDeliver][0], BusinessData[bizid][bizDeliver][1], BusinessData[bizid][bizDeliver][2]);
                 BusinessData[bizid][bizDeliverText3D] = CreateDynamic3DTextLabel(string, COLOR_CLIENT, BusinessData[bizid][bizDeliver][0], BusinessData[bizid][bizDeliver][1], BusinessData[bizid][bizDeliver][2], 15.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
+        }
+        if(BusinessData[bizid][bizPointPos][0] != 0.0 && BusinessData[bizid][bizPointPos][1] != 0.0 && BusinessData[bizid][bizPointPos][2] != 0.0)
+        {
+            format(string, sizeof(string), TURQUOISE_1"[id: %d]"COL_GREEN"\nBusiness Buy Point\n"WHITE"Use '/buy' to buy");
+            BusinessData[bizid][bizPointPickup] = CreateDynamicPickup(1274, 23, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]);
+            BusinessData[bizid][bizPointText3D] = CreateDynamic3DTextLabel(string, -1, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]+0.5, 3.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
         }
     }
     return 1;
@@ -15044,8 +15065,8 @@ static BuildingRemove(playerid)
     RemoveBuildingForPlayer(playerid, 5737, 1120.1563, -1303.4531, 18.5703, 0.25);
 
     //exteriorfd 2 bangunan besar di little mexico
-    RemoveBuildingForPlayer(playerid, 4019, 1777.839, -1773.910, 12.523, 0.250);
-    RemoveBuildingForPlayer(playerid, 4025, 1777.839, -1773.910, 12.523, 0.250);
+    //RemoveBuildingForPlayer(playerid, 4019, 1777.839, -1773.910, 12.523, 0.250);
+    //RemoveBuildingForPlayer(playerid, 4025, 1777.839, -1773.910, 12.523, 0.250);
 
     //mechanic mapping
     RemoveBuildingForPlayer(playerid, 3244, 2535.0938, -2131.8750, 12.9922, 0.25);
@@ -20413,7 +20434,7 @@ CMD:buy(playerid, params[])
             if(PlayerTemp[playerid][temp_selecttextdraw])
                 return 0;
                 
-            if(Actor_Nearest(playerid) == -1)
+            if(!IsPlayerInRangeOfPoint(playerid, 3.0, BusinessData[id][bizPointPos][0], BusinessData[id][bizPointPos][1], BusinessData[id][bizPointPos][2]))
                 return SendErrorMessage(playerid, "You are not near the cashier or business actor!");
 
             SetPVarInt(playerid, "OfferedPlayerID", INVALID_PLAYER_ID);
@@ -21800,7 +21821,7 @@ CMD:editbiz(playerid, params[])
     if(sscanf(params, "ds[24]S()[128]", id, type, string))
     {
         SendSyntaxMessage(playerid, "/editbiz [id] [name]");
-        SendClientMessage(playerid, X11_YELLOW_2, "[NAMES]:"WHITE" location, interior, deliver, name, price, stock, type, cars, spawn, lock");
+        SendClientMessage(playerid, X11_YELLOW_2, "[NAMES]:"WHITE" location, interior, deliver, name, price, point, stock, type, cars, spawn, lock");
         return 1;
     }
     if((id < 0 || id >= MAX_BUSINESSES) || !BusinessData[id][bizExists])
@@ -21867,6 +21888,15 @@ CMD:editbiz(playerid, params[])
         Business_Save(id);
 
         SendAdminMessage(X11_TOMATO_1, "AdmCmd: %s has adjusted the price of business ID: %d to %s.", ReturnName(playerid, 0), id, FormatNumber(price));
+    }
+    else if(!strcmp(type, "point", true))
+    {
+        GetPlayerPos(playerid, BusinessData[id][bizPointPos][0], BusinessData[id][bizPointPos][1], BusinessData[id][bizPointPos][2]);
+
+        Business_Refresh(id);
+        Business_Save(id);
+
+        SendAdminMessage(X11_TOMATO_1, "AdmCmd: %s has adjusted the buy point of business ID: %d.", ReturnName(playerid, 0), id);
     }
     else if(!strcmp(type, "lock", true))
     {
@@ -26310,7 +26340,7 @@ CMD:gps(playerid, params[])
     if(PlayerData[playerid][pInjured] || PlayerData[playerid][pLoading] > 0 || PlayerData[playerid][pUnloading] != -1 || PlayerData[playerid][pDeliverShipment] > 0)
         return SendErrorMessage(playerid, "You can't use this command at the moment.");
 
-    Dialog_Show(playerid, MainGPS, DIALOG_STYLE_LIST, "GPS System", "Custom Locations\nFind House\nFind Business\nFind Entrance\nFind Job\nFind Tree\nFind Dealership\nFind Workshop\nFind Garage\nOther\nFind Cargo", "Select", "Cancel");
+    Dialog_Show(playerid, MainGPS, DIALOG_STYLE_LIST, "GPS System", "Custom Locations\nFind House\nFind Business\nFind Entrance\nFind Job\nFind Sidejob\nFind Tree\nFind Dealership\nFind Workshop\nFind Garage\nOther\nFind Cargo", "Select", "Cancel");
     return 1;
 }
 
@@ -30794,9 +30824,10 @@ Dialog:MainGPS(playerid, response, listitem, inputtext[])
             case 2: Dialog_Show(playerid, FindBusiness, DIALOG_STYLE_LIST, "Find Business", "Retail Store\nWeapon Store\nClothing Store\nFast Food\nDealership\nGas Station\nFurniture Store\nElectronic Store\nBar & Lounge", "Submit", "Cancel");
             case 3: Dialog_Show(playerid, FindEntrance, DIALOG_STYLE_LIST, "Find Entrance", "Nearest DMV\nNearest Bank\nNearest Warehouse\nNearest City Hall", "Select", "Back");
             case 4: Dialog_Show(playerid, FindJob, DIALOG_STYLE_LIST, "Find Job", "Trucker\nMechanic\nTaxi Driver\nCargo Unloader\nMiner\nFood Vendor\nPackage Sorter\nArms Dealer\nLumberjack\nHauler\nFarmer", "Select", "Cancel");
-            case 5: Show_Lumber(playerid);
-            case 6: Dealership_GPS(playerid);
-            case 7:
+            case 5: Dialog_Show(playerid, FindSidejob, DIALOG_STYLE_LIST, "Find Sidejob", "Sweeper\nBus\nButcher\nMoney Transporter\nBoxville\nTrashmaster", "Select", "Cancel");
+            case 6: Show_Lumber(playerid);
+            case 7: Dealership_GPS(playerid);
+            case 8:
             {
                 new string[255];
                 format(string, sizeof(string), "#\tName\n");
@@ -30805,7 +30836,7 @@ Dialog:MainGPS(playerid, response, listitem, inputtext[])
                 }
                 Dialog_Show(playerid, ListWorkshop, DIALOG_STYLE_TABLIST_HEADERS, "GPS Workshop", string, "Select", "Close");
             }
-            case 9: Dialog_Show(playerid, OtherLocation, DIALOG_STYLE_LIST, "Other Location", "Component Warehouse\nWheels & Hydraulics Shop\nFish Shop\nModshop\nMechanic Center\nSweeper Sidejob\nInsurance Center\nBus Sidejob\nDMV\nRodeo Bank\nAdvertisement Agency\nButcher\nPublic Parking Downtown\nPublic Parking Market\nMoney Transporter Sidejob\nBoxville Sidejob\nTrashmaster\nFarm Warehouse", "Select", "Close");
+            case 9: Dialog_Show(playerid, OtherLocation, DIALOG_STYLE_LIST, "Other Location", "Component Warehouse\nWheels & Hydraulics Shop\nFish Shop\nModshop\nMechanic Center\nInsurance Center\nDMV\nRodeo Bank\nAdvertisement Agency\nPublic Parking Downtown\nPublic Parking Market\nFarm Warehouse", "Select", "Close");
             case 10: Dialog_Show(playerid, FindCargo, DIALOG_STYLE_LIST, "Find Cargo (Trucker Only)", "Retail Cargo\nClothes Cargo\nFuel Cargo\nFood Cargo\nFurniture Cargo\nElectronics Cargo\nAmmunation Cargo\nBar Cargo", "Select", "Close");
         }
     }
@@ -30829,6 +30860,20 @@ Dialog:FindCargo(playerid, response, listitem, inputtext[])
     }
     return 1;
 }
+Dialog:FindSidejob(playerid, response, listitem, inputtext[])
+{
+    if(response) {
+        switch(listitem) {
+            case 0: SetPlayerWaypoint(playerid, inputtext, 1700.1438,-1543.4144,13.3828); // Sweeper Sidejob
+            case 1: SetPlayerWaypoint(playerid, inputtext, 1789.9645,-1911.4059,13.5041); // Bus Sidejob
+            case 2: SetPlayerWaypoint(playerid, inputtext, -384.0056,-1438.9092,26.3203); // Butcher Sidejob
+            case 3: SetPlayerWaypoint(playerid, inputtext, 891.3865,-1208.2157,16.9766); // Money Transporter
+            case 4: SetPlayerWaypoint(playerid, inputtext, 1363.1598,-1648.3190,13.3828); // Boxville
+            case 5: SetPlayerWaypoint(playerid, inputtext, 2286.7566,-1981.7808,13.5699); // Trashmaster
+        }
+    }
+    return 1;
+}
 Dialog:OtherLocation(playerid, response, listitem, inputtext[])
 {
     if(response) {
@@ -30838,19 +30883,13 @@ Dialog:OtherLocation(playerid, response, listitem, inputtext[])
             case 2: SetPlayerWaypoint(playerid, inputtext, 128.7940,-1813.1044,2.2147);
             case 3: SetPlayerWaypoint(playerid, inputtext, 2246.1946,-2016.3121,13.5469);
             case 4: SetPlayerWaypoint(playerid, inputtext, 2427.5293,-2089.8679,13.5469);
-            case 5: SetPlayerWaypoint(playerid, inputtext, 1700.1438,-1543.4144,13.3828); 
-            case 6: SetPlayerWaypoint(playerid, inputtext, 1111.6385,-1795.5822,16.5938);
-            case 7: SetPlayerWaypoint(playerid, inputtext, 1789.9645,-1911.4059,13.5041);
-            case 8: SetPlayerWaypoint(playerid, inputtext, 1081.1970,-1696.7852,13.5469);
-            case 9: SetPlayerWaypoint(playerid, inputtext, 588.4249,-1239.4244,17.82159);
-            case 10: SetPlayerWaypoint(playerid, inputtext, 643.9781,-1357.1801,13.5695);
-            case 11: SetPlayerWaypoint(playerid, inputtext, -384.0056,-1438.9092,26.3203);
-            case 12: SetPlayerWaypoint(playerid, inputtext, 1630.7808,-1139.1279,23.9063);
-            case 13: SetPlayerWaypoint(playerid, inputtext, 1224.6685,-1376.7126,14.9861);
-            case 14: SetPlayerWaypoint(playerid, inputtext, 891.3865,-1208.2157,16.9766);
-            case 15: SetPlayerWaypoint(playerid, inputtext, 1363.1598,-1648.3190,13.3828);
-            case 16: SetPlayerWaypoint(playerid, inputtext, 2286.7566,-1981.7808,13.5699);
-            case 17: SetPlayerWaypoint(playerid, inputtext, -64.8065,-1120.8037,1.0781);
+            case 5: SetPlayerWaypoint(playerid, inputtext, 1111.6385,-1795.5822,16.5938);
+            case 6: SetPlayerWaypoint(playerid, inputtext, 1081.1970,-1696.7852,13.5469);
+            case 7: SetPlayerWaypoint(playerid, inputtext, 588.4249,-1239.4244,17.82159);
+            case 8: SetPlayerWaypoint(playerid, inputtext, 643.9781,-1357.1801,13.5695);
+            case 9: SetPlayerWaypoint(playerid, inputtext, 1630.7808,-1139.1279,23.9063);
+            case 10: SetPlayerWaypoint(playerid, inputtext, 1224.6685,-1376.7126,14.9861);
+            case 11: SetPlayerWaypoint(playerid, inputtext, -64.8065,-1120.8037,1.0781);
         }
         SendServerMessage(playerid, "Waypoint %s marked on your map.", inputtext);
     }

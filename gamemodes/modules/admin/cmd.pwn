@@ -132,35 +132,35 @@ Dialog:AdminActivity(playerid, response, listitem, inputtext[])
 }
 
 
-task UpdateAdminStatus[5000]()
-{
-	new 
-		string[3072],
-		str[128],
-		query[3072]
-	;
-	TimeFormat(Timestamp:Now()+Hours:7, "Last Check : %A, %d %B %Y -- %H:%M:%S\n\n", string);
-	foreach (new i : Player)
-	{ 
-		if (IsPlayerConnected(i) && AccountData[i][pAdmin] > 0) 
-		{
-			if(!strcmp(AccountData[i][pAdminRankName], "None")) 
-			{
-				format(str, sizeof(str), "* (%s) %s (ID: %d), ON-DUTY: %s *\n",gAdminLevel[AccountData[i][pAdmin]], ReturnAdminName(i), i, (AccountData[i][pAdminDuty]) ? ("Yes") : ("No"));
-				strcat(string, str);
+// task UpdateAdminStatus[5000]()
+// {
+// 	new 
+// 		string[3072],
+// 		str[128],
+// 		query[3072]
+// 	;
+// 	TimeFormat(Timestamp:Now()+Hours:7, "Last Check : %A, %d %B %Y -- %H:%M:%S\n\n", string);
+// 	foreach (new i : Player)
+// 	{ 
+// 		if (IsPlayerConnected(i) && AccountData[i][pAdmin] > 0) 
+// 		{
+// 			if(!strcmp(AccountData[i][pAdminRankName], "None")) 
+// 			{
+// 				format(str, sizeof(str), "* (%s) %s (ID: %d), ON-DUTY: %s *\n",gAdminLevel[AccountData[i][pAdmin]], ReturnAdminName(i), i, (AccountData[i][pAdminDuty]) ? ("Yes") : ("No"));
+// 				strcat(string, str);
 				
-			}
-			else
-			{
-				format(str, sizeof(str), "* (%s) %s (ID: %d), ON-DUTY: %s *\n",ReturnAdminRankName(i), ReturnAdminName(i), i, (AccountData[i][pAdminDuty]) ? ("Yes") : ("No"));
-				strcat(string, str);
-			}
-		}
-	}
-	mysql_format(g_iHandle, query, sizeof(query), "UPDATE `server` SET `admin_online` = '%s' WHERE `ID` = '1'", string);
-	mysql_tquery(g_iHandle, query);
-	return 1;
-}
+// 			}
+// 			else
+// 			{
+// 				format(str, sizeof(str), "* (%s) %s (ID: %d), ON-DUTY: %s *\n",ReturnAdminRankName(i), ReturnAdminName(i), i, (AccountData[i][pAdminDuty]) ? ("Yes") : ("No"));
+// 				strcat(string, str);
+// 			}
+// 		}
+// 	}
+// 	mysql_format(g_iHandle, query, sizeof(query), "UPDATE `server` SET `admin_online` = '%s' WHERE `ID` = '1'", string);
+// 	mysql_tquery(g_iHandle, query);
+// 	return 1;
+// }
 
 CMD:worldtime(playerid, params[])
 {
