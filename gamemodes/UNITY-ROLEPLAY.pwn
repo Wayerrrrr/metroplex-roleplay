@@ -12971,11 +12971,13 @@ Function:SpawnTimer(playerid)
                 GetPlayerCountry(playerid, country, sizeof(country));
                 GetPlayerCity(playerid, city, sizeof(city));
 
-                SendClientMessageEx(i, X11_WHITE,"* "RED"%s "WHITE"is now login to the server%s.",ReturnName(playerid,1), !strcmp(country, "Unknown", true) ? ("") : sprintf("(%s, %s)", city, country));
+                SendClientMessageEx(i, X11_WHITE,"* "COL_LIGHTGREEN"%s "WHITE"has join the server%s.",ReturnName(playerid,1), !strcmp(country, "Unknown", true) ? ("") : sprintf("(%s, %s)", city, country));
             }
         }
 
-        SendServerMessage(playerid, "Selamat datang "YELLOW"%s"WHITE", terakhir login pada ("LIGHTBLUE"%s"WHITE").", ReturnName(playerid, 0), GetDuration(gettime()-AccountData[playerid][pLoginDate]));
+        //SendServerMessage(playerid, "Welcome back again, "YELLOW"%s"WHITE", your last login was ("LIGHTBLUE"%s"WHITE").", ReturnName(playerid, 0), GetDuration(gettime()-AccountData[playerid][pLoginDate]));
+        SendClientMessageEx(playerid, -1, "You have selected to play as "YELLOW"%s.", ReturnName(playerid, 1));
+        SendClientMessageEx(playerid, -1, "Your last login was "YELLOW"%s", GetDuration(gettime()-AccountData[playerid][pLoginDate]));
 
         if(PlayerData[playerid][pCanPaycheck])
             SendCustomMessage(playerid, "PAYCHECK", "Paycheck sudah dapat anda ambil di Bank atau ATM (/atm).");
