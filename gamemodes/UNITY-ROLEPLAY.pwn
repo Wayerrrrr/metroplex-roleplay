@@ -11897,7 +11897,9 @@ Function:OnQueryFinished(extraid, threadid, race_check)
             if(!Blacklist_Check(extraid, "Username", ReturnAdminName(extraid))) {
                 ShowCharacterMenu(extraid);
                 DeletePVar(extraid, "ACPBlacklist");
-                SendServerMessage(extraid, "Berhasil login, silahkan pilih karakter yang akan dimainkan.");
+                //SendServerMessage(extraid, "Berhasil login, silahkan pilih karakter yang akan dimainkan.");
+                SendClientMessageEx(extraid, -1, "You have successfully logged in as "COL_LIGHTGREEN"%s.", ReturnName(extraid, 1));
+                SendClientMessageEx(extraid, -1, "Please select the character you want to play");
             }
         }
         case THREAD_LOAD_CHARACTERS:
@@ -12983,16 +12985,16 @@ Function:SpawnTimer(playerid)
             SendCustomMessage(playerid, "PAYCHECK", "Paycheck sudah dapat anda ambil di Bank atau ATM (/atm).");
 
         if(PlayerData[playerid][pFaction] != -1 && strcmp(FactionData[PlayerData[playerid][pFaction]][factionMotd], "NULL", true))
-            SendCustomMessage(playerid, "FACTION MOTD", "%s", FactionData[PlayerData[playerid][pFaction]][factionMotd]);
+            SendCustomMessage(playerid, "[F-MOTD]", "%s", FactionData[PlayerData[playerid][pFaction]][factionMotd]);
 
         if(AccountData[playerid][pAdmin] && strcmp(ServerData[a_Motd], "NULL", true))
-            SendClientMessageEx(playerid, X11_RED, "ADMIN MOTD: "WHITE"%s", ServerData[a_Motd]);
+            SendClientMessageEx(playerid, X11_RED, "[A-MOTD]: "WHITE"%s", ServerData[a_Motd]);
 
         if(PlayerData[playerid][pFactionMod] == 1)
-            SendClientMessage(playerid, X11_TOMATO_1, "FACMOD: You are logged in as Faction Moderator!");
+            SendClientMessage(playerid, X11_TOMATO_1, "[FMOTD]: You are logged in as Faction Moderator!");
 
         if(strcmp(ServerData[g_Motd], "NULL", true))
-            SendClientMessageEx(playerid, X11_CYAN_1, "MOTD: "WHITE"%s", ServerData[g_Motd]);
+            SendClientMessageEx(playerid, -1, "[MOTD]: %s", ServerData[g_Motd]);
 
         //Hunger textdraw
         ToggleGUIDisplay(playerid, true);
@@ -13048,8 +13050,8 @@ Function:BusinessQueue(playerid)
         time = cache_get_field_int(i, "Date");
         id = cache_get_field_int(i, "ID");
 
-        SendCustomMessage(playerid, "BUSINESS", "Bisnis milikmu di jual otomatis karena: Tidak login "YELLOW"15 hari");
-        SendCustomMessage(playerid, "BUSINESS", "Bisnis: "YELLOW"%s"WHITE" | ID: "YELLOW"%d"WHITE" | Di jual pada: "COL_RED"%s.", message, id, ConvertTimestamp(Timestamp:time));
+        SendCustomMessage(playerid, "BUSINESS", "Your business has been automatically sold because your character is not login for "YELLOW"15 day");
+        SendCustomMessage(playerid, "BUSINESS", "Business "YELLOW"%s"WHITE" -> ID: "YELLOW"%d"WHITE" -> sold on: "COL_RED"%s.", message, id, ConvertTimestamp(Timestamp:time));
     }
     mysql_tquery(g_iHandle, sprintf("DELETE FROM `business_queue` WHERE `Username` = '%s'", ReturnName(playerid, 1)));
     return 1;
@@ -13065,8 +13067,8 @@ Function:HouseQueue(playerid)
         time = cache_get_field_int(i, "Date");
         id = cache_get_field_int(i, "ID");
 
-        SendCustomMessage(playerid, "HOUSE", "Rumah milikmu di jual otomatis karena: Tidak login "YELLOW"15 hari");
-        SendCustomMessage(playerid, "HOUSE", "Lokasi Rumah: "YELLOW"%s"WHITE" | ID: "YELLOW"%d"WHITE" | Di jual pada: "COL_RED"%s.", location, id, ConvertTimestamp(Timestamp:time));
+        SendCustomMessage(playerid, "HOUSE", "Your house has been automatically sold because your character is not login for "YELLOW"15 day");
+        SendCustomMessage(playerid, "HOUSE", "House Addres "YELLOW"%s"WHITE" -> ID: "YELLOW"%d"WHITE" -> sold on: "COL_RED"%s.", location, id, ConvertTimestamp(Timestamp:time));
     }
     mysql_tquery(g_iHandle, sprintf("DELETE FROM `house_queue` WHERE `Username` = '%s'", ReturnName(playerid, 1)));
     return 1;
@@ -13501,10 +13503,16 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 
         if(issuerid != INVALID_PLAYER_ID && !PlayerHasBeanBullets(issuerid) && !PlayerHasTazer(issuerid) && BODY_PART_TORSO <= bodypart <= BODY_PART_HEAD) 
         {   
-            if(weaponid >= 0  && weaponid <= 8 && armour >= 0)
+            if(weaponid >= 0  && weaponid <= 8 && armour >= 0 && PlayerGuns[issuerid][g_aWeaponSlots[weaponid]][weapon_surplus])
+            {
+                new Float:surplusdmg = amount+0.2;
+                SetHealth(playerid, health-surplusdmg);
+                AddDamage(playerid, (bodypart - 3), weaponid);
+            }
+            else if(weaponid >= 0  && weaponid <= 8 && armour >= 0 && !PlayerGuns[issuerid][g_aWeaponSlots[weaponid]][weapon_surplus])
             {
                 SetHealth(playerid, health-amount);
-                AddDamage(playerid, (bodypart - 3), weaponid, amount);
+                AddDamage(playerid, (bodypart - 3), weaponid);
             }
             else if(22 <= weaponid <= 46)
             {
@@ -25917,8 +25925,8 @@ CMD:adoffer(playerid, params[])
     if(isnull(params))
         return SendSyntaxMessage(playerid, "/adoffer [playerid] [text]");
     
-    if(strlen(params) > 60)
-        return SendErrorMessage(playerid, "Text iklan hanya dibatasi sebanyak 60 karakter");
+    if(strlen(params) > 120)
+        return SendErrorMessage(playerid, "Text iklan hanya dibatasi sebanyak 120 karakter");
 
     if(IsPlayerInRangeOfPoint(playerid, 3, 665.6755,-1397.9178,801.3588) || IsPlayerInRangeOfPoint(playerid, 3, 667.7479,-1397.9178,801.3588) || IsPlayerInRangeOfPoint(playerid, 3, 669.6223,-1397.9178,801.3588) || IsNewsVehicle(vehicleid))
     {
@@ -26003,7 +26011,7 @@ Dialog:AdsBox(playerid, response, listitem, inputtext[])
         PlayerData[playerid][pAdvertiseTimer] = defer PublishAdvertisement[time](playerid);
 
         SendClientMessageEx(userid, X11_CYAN_2, "Advertisement Offer:"WHITE" Pelanggan "GREEN"menerima "WHITE"advertisement offer, akan muncul dalam %d detik.", (GetPlayerVIPLevel(playerid) > 1 ? 15 : 30));
-        SendClientMessageEx(playerid, X11_CYAN_2, "PUBLISHER:"WHITE" Iklanmu akan dipublikasikan dalam waktu %d detik.", (GetPlayerVIPLevel(playerid) > 1 ? 15 : 30));
+        SendClientMessageEx(playerid, X11_LIGHT_SKY_BLUE_1, "ADVERTISE:"WHITE" Your ads will be published "YELLOW"%d second"WHITE" from now", (GetPlayerVIPLevel(playerid) > 1 ? 15 : 30));
         for(new i = 0; i != MAX_FACTIONS; i++) if(FactionData[i][factionExists] && FactionData[i][factionType] == FACTION_NEWS) {
             FactionData[i][factionMoney] += price;
         }
@@ -26023,7 +26031,7 @@ Dialog:AdsBox(playerid, response, listitem, inputtext[])
 CMD:ad(playerid, params[])
 {
     if(PlayerData[playerid][pScore] < 2)
-        return SendErrorMessage(playerid, "Harus level 2 untuk membuat iklan.");
+        return SendErrorMessage(playerid, "Level kamu tidak cukup untuk membuat iklan (minimum: level 2)");
 
     new
 		is_at_location = Location_IsPlayerAt(playerid, LOCATION_ADVERTISEMENT)
@@ -26050,8 +26058,8 @@ CMD:ad(playerid, params[])
     if(isnull(params))
         return SendSyntaxMessage(playerid, "/ad [advertisement]");
 
-    if(strlen(params) > 60)
-        return SendErrorMessage(playerid, "Text iklan hanya dibatasi sebanyak 60 karakter");
+    if(strlen(params) > 120)
+        return SendErrorMessage(playerid, "Text iklan hanya dibatasi sebanyak 120 karakter");
 
     // if(FactionMember_GetTypeCount(FACTION_NEWS, true))
     //     return SendClientMessage(playerid, COLOR_WHITE, "There are "YELLOW"SANews "WHITE"member "GREEN"on-duty"WHITE", go talk to them for "GREEN"advertisement!");
@@ -26069,7 +26077,7 @@ CMD:ad(playerid, params[])
     for(new i = 0; i != MAX_FACTIONS; i++) if(FactionData[i][factionExists] && FactionData[i][factionType] == FACTION_NEWS) {
         FactionData[i][factionMoney] += 100;
     }
-    SendClientMessageEx(playerid, X11_CYAN_2, "PUBLISHER:"WHITE" Iklanmu akan dipublikasikan dalam waktu %d detik.", (GetPlayerVIPLevel(playerid) > 1 ? 15 : 30));
+    SendClientMessageEx(playerid, X11_LIGHT_SKY_BLUE_1, "ADVERTISE:"WHITE" Your ads will be published "YELLOW"%d second"WHITE" from now", (GetPlayerVIPLevel(playerid) > 1 ? 15 : 30));
     return 1;
 }
 

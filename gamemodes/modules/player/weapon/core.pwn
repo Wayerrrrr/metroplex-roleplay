@@ -48,6 +48,7 @@ enum E_WEAPON_DATA {
 	weapon_slot,
 	weapon_durability,
 	weapon_ammo,
+	weapon_surplus,
 	weapon_serial[64]
 };
 
@@ -71,6 +72,7 @@ public OnLoadPlayerWeapons(playerid)
 	    PlayerGuns[playerid][slot][weapon_id] 			= weaponid;
 		PlayerGuns[playerid][slot][weapon_slot] 		= slot;
 		PlayerGuns[playerid][slot][weapon_ammo] 		= cache_get_field_int(i, "ammo");
+		PlayerGuns[playerid][slot][weapon_surplus]		= cache_get_field_int(i, "surplus");
 		PlayerGuns[playerid][slot][weapon_durability] 	= cache_get_field_int(i, "durability");
 		cache_get_field_content(i, "serial", PlayerGuns[playerid][slot][weapon_serial], 64);
 		
@@ -98,6 +100,7 @@ hook OnPlayerDisconnectEx(playerid, reason)
 		for (new i = 0; i < MAX_WEAPON_SLOT; i ++) if(PlayerGuns[playerid][i][weapon_id]) {
 	        PlayerGuns[playerid][i][weapon_id] = 0;
 	        PlayerGuns[playerid][i][weapon_ammo] = 0;
+			PlayerGuns[playerid][i][weapon_surplus] = 0;
 	        PlayerGuns[playerid][i][weapon_slot] = 0;
 	        PlayerGuns[playerid][i][weapon_durability] = 0;
 	    }
@@ -114,18 +117,21 @@ hook OnPlayerShootDynObj(playerid, weaponid, objectid, Float:x, Float:y, Float:z
 		if(--PlayerGuns[playerid][slot][weapon_ammo] <= 0) {
 			SetPlayerArmedWeapon(playerid, 0);
 			PlayerGuns[playerid][slot][weapon_ammo] = 0;
+			if(PlayerGuns[playerid][slot][weapon_surplus]) {
+				PlayerGuns[playerid][slot][weapon_surplus] = 0;
+			}
 			SendCustomMessage(playerid, "WEAPON", "Kamu kehabisan amunisi, isi kembali dengan perintah "YELLOW"/createammo.");
 		}
 
 		if(--PlayerGuns[playerid][slot][weapon_durability] <= 0) {
-			SendCustomMessage(playerid, "WEAPON", "Senjata "RED"%s "WHITE"rusak, otomatis senjata kamu tidak dapat di gunakan kembali.", ReturnWeaponName(weaponid));
+			SendCustomMessage(playerid, "WEAPON", "Senjata "RED"%s "WHITE" milikmu telah rusak, otomatis senjata kamu tidak dapat di gunakan kembali.", ReturnWeaponName(weaponid));
 
-			if(PlayerGuns[playerid][slot][weapon_ammo])
-			{
-				if(Inventory_Add(playerid, "Materials", 11746, floatround((PlayerGuns[playerid][slot][weapon_ammo]/2))) != -1) {
-					SendCustomMessage(playerid, "WEAPON", "Amunisi masih tersisa, otomatis digantikan dengan "YELLOW"%d material(s).", floatround((PlayerGuns[playerid][slot][weapon_ammo]/2)));
-				}
-			}
+			// if(PlayerGuns[playerid][slot][weapon_ammo])
+			// {
+			// 	if(Inventory_Add(playerid, "Materials", 11746, floatround((PlayerGuns[playerid][slot][weapon_ammo]/2))) != -1) {
+			// 		SendCustomMessage(playerid, "WEAPON", "Amunisi masih tersisa, otomatis digantikan dengan "YELLOW"%d material(s).", floatround((PlayerGuns[playerid][slot][weapon_ammo]/2)));
+			// 	}
+			// }
 			ResetWeaponID(playerid, weaponid);
 		}
 	}
@@ -142,18 +148,21 @@ hook OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, 
 			if(--PlayerGuns[playerid][slot][weapon_ammo] <= 0) {
 				SetPlayerArmedWeapon(playerid, 0);
 				PlayerGuns[playerid][slot][weapon_ammo] = 0;
+				if(PlayerGuns[playerid][slot][weapon_surplus]) {
+					PlayerGuns[playerid][slot][weapon_surplus] = 0;
+				}
 				SendCustomMessage(playerid, "WEAPON", "Kamu kehabisan amunisi, isi kembali dengan perintah "YELLOW"/createammo.");
 			}
 
 			if(--PlayerGuns[playerid][slot][weapon_durability] <= 0) {
 				SendCustomMessage(playerid, "WEAPON", "Senjata "RED"%s "WHITE"rusak, otomatis senjata kamu tidak dapat di gunakan kembali.", ReturnWeaponName(weaponid));
 
-				if(PlayerGuns[playerid][slot][weapon_ammo])
-				{
-					if(Inventory_Add(playerid, "Materials", 11746, floatround((PlayerGuns[playerid][slot][weapon_ammo]/2))) != -1) {
-						SendCustomMessage(playerid, "WEAPON", "Amunisi masih tersisa, otomatis digantikan dengan "YELLOW"%d material(s).", floatround((PlayerGuns[playerid][slot][weapon_ammo]/2)));
-					}
-				}
+				// if(PlayerGuns[playerid][slot][weapon_ammo])
+				// {
+				// 	if(Inventory_Add(playerid, "Materials", 11746, floatround((PlayerGuns[playerid][slot][weapon_ammo]/2))) != -1) {
+				// 		SendCustomMessage(playerid, "WEAPON", "Amunisi masih tersisa, otomatis digantikan dengan "YELLOW"%d material(s).", floatround((PlayerGuns[playerid][slot][weapon_ammo]/2)));
+				// 	}
+				// }
 				ResetWeaponID(playerid, weaponid);
 			}
 		}
@@ -171,8 +180,13 @@ ptask Player_AmmoUpdate[1000](playerid)
 		static
 			weaponid;
 
+		new issurplus[24];
+		if(PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_surplus]) {
+			format(issurplus, 24, "~n~Surplus");
+		}
+
 		if((weaponid = GetWeapon(playerid)) != 0) 
-			PlayerTextDrawSetString(playerid, PlayerTextdraws[playerid][textdraw_ammo], sprintf("%s", (PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_ammo]) ? (sprintf("%d", PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_ammo])) : ("No Ammo")));
+			PlayerTextDrawSetString(playerid, PlayerTextdraws[playerid][textdraw_ammo], sprintf("%s", (PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_ammo]) ? (sprintf("%d%s", PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_ammo], issurplus)) : ("No Ammo")));
 		else 
 			PlayerTextDrawSetString(playerid, PlayerTextdraws[playerid][textdraw_ammo], "_");
 	}
@@ -226,7 +240,7 @@ PlayerHasWeaponInSlot(playerid, weaponid)
     return 0;
 }
 
-GivePlayerWeaponEx(playerid, weaponid, ammo = DEFAULT_AMMO, durability = WEAPON_DURABILITY, serial[] = "0") 
+GivePlayerWeaponEx(playerid, weaponid, ammo = DEFAULT_AMMO, durability = WEAPON_DURABILITY, serial[] = "0", surplus = 0) 
 {
 	if(!(0 < weaponid < 46))
 		return 0;
@@ -243,12 +257,13 @@ GivePlayerWeaponEx(playerid, weaponid, ammo = DEFAULT_AMMO, durability = WEAPON_
 	PlayerGuns[playerid][slot][weapon_id] 			= weaponid;
 	PlayerGuns[playerid][slot][weapon_ammo] 		= ammo;
 	PlayerGuns[playerid][slot][weapon_slot] 		= slot;
+	PlayerGuns[playerid][slot][weapon_surplus]		= surplus;
 	PlayerGuns[playerid][slot][weapon_durability] 	= durability;
 	format(PlayerGuns[playerid][slot][weapon_serial], 64, "%s", serial);
 
 	GivePlayerWeapon(playerid, weaponid, 999999);
 
-	mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d, created = %d", GetPlayerSQLID(playerid), slot, weaponid, ammo, durability, gettime(), SQL_ReturnEscaped(serial), ammo, durability, gettime());
+	mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d, created = %d surplus = %d", GetPlayerSQLID(playerid), slot, weaponid, ammo, durability, gettime(), SQL_ReturnEscaped(serial), ammo, durability, gettime(), surplus);
 	mysql_tquery(g_iHandle, query);
 	return 1;
 }
@@ -261,7 +276,7 @@ SavePlayerWeapon(playerid)
 			continue;
 		
 		new query[255];
-		mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d", GetPlayerSQLID(playerid), i, PlayerGuns[playerid][i][weapon_id], PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability], gettime(), SQL_ReturnEscaped(PlayerGuns[playerid][i][weapon_serial]), PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability]);
+		mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d surplus = %d", GetPlayerSQLID(playerid), i, PlayerGuns[playerid][i][weapon_id], PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability], gettime(), SQL_ReturnEscaped(PlayerGuns[playerid][i][weapon_serial]), PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability], PlayerGuns[playerid][i][weapon_surplus]]);
 		mysql_tquery(g_iHandle, query);
 	}
 	return 1;
@@ -273,6 +288,7 @@ ResetWeaponID(playerid, weaponid)
 
     PlayerGuns[playerid][slot][weapon_id] = PlayerGuns[playerid][slot][weapon_ammo] = 0;
 	PlayerGuns[playerid][slot][weapon_slot] = PlayerGuns[playerid][slot][weapon_durability] = 0;
+	PlayerGuns[playerid][slot][weapon_surplus] = 0;
 	mysql_tquery(g_iHandle, sprintf("DELETE FROM `weapon_players` WHERE `slot` = '%d' AND `userid` = '%d';", slot, GetPlayerSQLID(playerid)));
 
 	RemoveWeaponInSlot(playerid, slot);
@@ -286,7 +302,7 @@ ResetWeapons(playerid)
     for (new i = 0; i < MAX_WEAPON_SLOT; i ++) if(PlayerGuns[playerid][i][weapon_id]) {
         PlayerGuns[playerid][i][weapon_id] = PlayerGuns[playerid][i][weapon_ammo] = 0;
 		PlayerGuns[playerid][i][weapon_slot] = PlayerGuns[playerid][i][weapon_durability] = 0;
-
+		PlayerGuns[playerid][i][weapon_surplus] = 0;
     }
 	mysql_tquery(g_iHandle, sprintf("DELETE FROM `weapon_players` WHERE `userid` = '%d';", GetPlayerSQLID(playerid)));
 	return 1;
@@ -390,7 +406,7 @@ WeaponGivePlayer(playerid)
 
 	strcat(weapon_list, "WeaponID\tWeapon\tAmmo\tDurability\n");
 	for(new i = 1; i != MAX_WEAPON_SLOT; i++) if(PlayerGuns[playerid][i][weapon_id]) {
-		strcat(weapon_list, sprintf("%d\t%s\t%s\t%s\n", PlayerGuns[playerid][i][weapon_id],ReturnWeaponName(PlayerGuns[playerid][i][weapon_id]), (i == 1) ? (" ") : sprintf("%d", PlayerGuns[playerid][i][weapon_ammo]), (i == 1) ? (" ") :  (sprintf("%d", PlayerGuns[playerid][i][weapon_durability]))));
+		strcat(weapon_list, sprintf("%d\t%s\t%s(%s)\t%s\n", PlayerGuns[playerid][i][weapon_id],ReturnWeaponName(PlayerGuns[playerid][i][weapon_id]), (i == 1) ? (" ") : sprintf("%d", PlayerGuns[playerid][i][weapon_ammo]), (PlayerGuns[playerid][i][weapon_surplus]) ? ("Standard") : ("Surplus"), (i == 1) ? (" ") :  (sprintf("%d", PlayerGuns[playerid][i][weapon_durability]))));
 		count++;
 	}
 
@@ -422,11 +438,11 @@ ShowPlayerWeapon(playerid, userid)
 		
 		if(!strcmp(PlayerGuns[playerid][i][weapon_serial], "0", true)) 
 		{
-			strcat(weapon_list, sprintf("%s\t%s\t%s\tNone\n", ReturnWeaponName(PlayerGuns[playerid][i][weapon_id]), (i == 1) ? (" ") : sprintf("%d", PlayerGuns[playerid][i][weapon_ammo]), (i == 1) ? (" ") :  (sprintf("%d", PlayerGuns[playerid][i][weapon_durability]))));
+			strcat(weapon_list, sprintf("%s\t%s(%s)\t%s\tNone\n", ReturnWeaponName(PlayerGuns[playerid][i][weapon_id]), (i == 1) ? (" ") : sprintf("%d", PlayerGuns[playerid][i][weapon_ammo]), (PlayerGuns[playerid][i][weapon_surplus]) ? ("Standard") : ("Surplus"), (i == 1) ? (" ") :  (sprintf("%d", PlayerGuns[playerid][i][weapon_durability]))));
 		}
 		else
 		{
-			strcat(weapon_list, sprintf("%s\t%s\t%s\t%s-%s\n", ReturnWeaponName(PlayerGuns[playerid][i][weapon_id]), (i == 1) ? (" ") : sprintf("%d", PlayerGuns[playerid][i][weapon_ammo]), (i == 1) ? (" ") :  (sprintf("%d", PlayerGuns[playerid][i][weapon_durability])), serial_number, serial_id));
+			strcat(weapon_list, sprintf("%s\t%s(%s)\t%s\t%s-%s\n", ReturnWeaponName(PlayerGuns[playerid][i][weapon_id]), (i == 1) ? (" ") : sprintf("%d", PlayerGuns[playerid][i][weapon_ammo]), (PlayerGuns[playerid][i][weapon_surplus]) ? ("Standard") : ("Surplus"), (i == 1) ? (" ") :  (sprintf("%d", PlayerGuns[playerid][i][weapon_durability])), serial_number, serial_id));
 		}
 		count++;
 	}

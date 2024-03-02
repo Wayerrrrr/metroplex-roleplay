@@ -279,7 +279,7 @@ CMD:createammo(playerid, params[])
 		return ShowPlayerFooter(playerid, "~r~ERROR~w~Kamu tidak memiliki material.");
 
 	new
-		confirm[24],
+		type[24],
 		weaponid
 	;
 
@@ -289,17 +289,24 @@ CMD:createammo(playerid, params[])
 	if(g_aWeaponSlots[weaponid] == 1)
 		return ShowPlayerFooter(playerid, "~g~INFO: ~w~Senjata ini tidak memerlukan amunisi.");
 
-	if(sscanf(params, "s[24]", confirm)) {
-		SendCustomMessage(playerid, "USAGE", "/createammo ['confirm']");
-		SendCustomMessage(playerid, "DETAILS", "Weapon: "RED"%s"WHITE", current: "YELLOW"%d/%d ammo", ReturnWeaponName(weaponid), ReturnWeaponAmmo(playerid, weaponid), MaxGunAmmo[weaponid]);
-		SendCustomMessage(playerid, "DETAILS", "Creating ammo: "YELLOW"%d"WHITE", material cost: "YELLOW"%d unit(s)", (MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid)), floatround(((MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid))/2)));
-		return 1;
-	}
+	if(sscanf(params, "s[24]", type))
+		return SendSyntaxMessage(playerid, "/createammo [type] (standard/surplus)");
+
+	// if(sscanf(params, "s[24]", confirm)) {
+	// 	SendCustomMessage(playerid, "USAGE", "/createammo ['confirm']");
+	// 	SendCustomMessage(playerid, "DETAILS", "Weapon: "RED"%s"WHITE", current: "YELLOW"%d/%d ammo", ReturnWeaponName(weaponid), ReturnWeaponAmmo(playerid, weaponid), MaxGunAmmo[weaponid]);
+	// 	SendCustomMessage(playerid, "DETAILS", "Creating ammo: "YELLOW"%d"WHITE", material cost: "YELLOW"%d unit(s)", (MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid)), floatround(((MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid))/2)));
+	// 	return 1;
+	// }
 
 	new amount = (MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid));
 
-	if(!strcmp(confirm, "confirm"))
+	if(!strcmp(type, "standard"))
 	{
+		//SendCustomMessage(playerid, "USAGE", "/createammo [standard] ['confirm']");
+		SendCustomMessage(playerid, "DETAILS", "Weapon: "RED"%s"WHITE", current: "YELLOW"%d/%d ammo", ReturnWeaponName(weaponid), ReturnWeaponAmmo(playerid, weaponid), MaxGunAmmo[weaponid]);
+		SendCustomMessage(playerid, "DETAILS", "Creating ammo: "YELLOW"%d"WHITE", material cost: "YELLOW"%d unit(s)", (MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid)), floatround(((MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid))/2)));
+
 		if(floatround(amount/2) > Inventory_Count(playerid, "Materials"))
 			return ShowPlayerFooter(playerid, "~r~ERROR: ~w~Jumlah material tidak mencukupi.");
 
@@ -309,6 +316,25 @@ CMD:createammo(playerid, params[])
 			Inventory_Remove(playerid, "Materials", floatround((amount/2)));
 
 			SendCustomMessage(playerid, "AMMO","Sukses membuat "YELLOW"%d amunisi (%d material) "WHITE"untuk senjata "RED"%s.", amount, floatround((amount/2)), ReturnWeaponName(weaponid));
+		}
+		else ShowPlayerFooter(playerid, "~g~INFO: ~w~Senjata ini tidak memerlukan amunisi.");
+	}
+	else if(!strcmp(type, "surplus"))
+	{
+		//SendCustomMessage(playerid, "USAGE", "/createammo [surplus] ['confirm']");
+		SendCustomMessage(playerid, "DETAILS", "Weapon: "RED"%s"WHITE", current: "YELLOW"%d/%d ammo", ReturnWeaponName(weaponid), ReturnWeaponAmmo(playerid, weaponid), MaxGunAmmo[weaponid]);
+		SendCustomMessage(playerid, "DETAILS", "Creating ammo: "YELLOW"%d"WHITE", material cost: "YELLOW"%d unit(s)", (MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid)), floatround(((MaxGunAmmo[weaponid]-ReturnWeaponAmmo(playerid, weaponid))/5)));
+
+		if(floatround(amount/2) > Inventory_Count(playerid, "Materials"))
+			return ShowPlayerFooter(playerid, "~r~ERROR: ~w~Jumlah material tidak mencukupi.");
+
+		if(weaponid > 22 || weaponid < 38)
+		{
+			PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_ammo] += amount;
+			PlayerGuns[playerid][g_aWeaponSlots[weaponid]][weapon_surplus] = 1;
+			Inventory_Remove(playerid, "Materials", floatround((amount/2)));
+
+			SendCustomMessage(playerid, "AMMO","Sukses membuat "YELLOW"%d amunisi surplus (%d material) "WHITE"untuk senjata "RED"%s.", amount, floatround((amount/2)), ReturnWeaponName(weaponid));
 		}
 		else ShowPlayerFooter(playerid, "~g~INFO: ~w~Senjata ini tidak memerlukan amunisi.");
 	}
