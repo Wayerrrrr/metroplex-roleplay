@@ -5669,7 +5669,7 @@ Job_Refresh(jobid)
             JobData[jobid][jobText3D][1] = CreateDynamic3DTextLabel(strings, COLOR_CLIENT, JobData[jobid][jobPoint][0], JobData[jobid][jobPoint][1], JobData[jobid][jobPoint][2]+0.5, 7.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, JobData[jobid][jobPointWorld], JobData[jobid][jobPointInt]);
             JobData[jobid][jobPickups][1] = CreateDynamicPickup(1239, 23, JobData[jobid][jobPoint][0], JobData[jobid][jobPoint][1], JobData[jobid][jobPoint][2], JobData[jobid][jobPointWorld], JobData[jobid][jobPointInt]);
         }
-        JobData[jobid][jobText3D][0] = CreateDynamic3DTextLabel(sprintf("[%d]\nJOB TYPE: "YELLOW"[%d]\n [%s]""\n"WHITE"Type "YELLOW"/takejob "WHITE"to acquire this job!", jobid, JobData[jobid][jobType], Job_GetName(JobData[jobid][jobType])), COLOR_CLIENT, JobData[jobid][jobPos][0], JobData[jobid][jobPos][1], JobData[jobid][jobPos][2]+0.5, 7.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, JobData[jobid][jobWorld], JobData[jobid][jobInterior]);
+        JobData[jobid][jobText3D][0] = CreateDynamic3DTextLabel(sprintf("[Job Point ID: %d]\n"WHITE"[%s]""\n"WHITE"Type "YELLOW"/takejob "WHITE"to acquire this job!", jobid, JobData[jobid][jobType], Job_GetName(JobData[jobid][jobType])), COLOR_CLIENT, JobData[jobid][jobPos][0], JobData[jobid][jobPos][1], JobData[jobid][jobPos][2]+0.5, 7.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, JobData[jobid][jobWorld], JobData[jobid][jobInterior]);
         JobData[jobid][jobPickups][0] = CreateDynamicPickup(1239, 23, JobData[jobid][jobPos][0], JobData[jobid][jobPos][1], JobData[jobid][jobPos][2], JobData[jobid][jobWorld], JobData[jobid][jobInterior]);
 
         if(!JobData[jobid][jobInterior])
@@ -7974,6 +7974,30 @@ House_RemoveAllItems(houseid)
         HouseData[houseid][houseSerial][i] = 0;
     }
     mysql_tquery(g_iHandle, sprintf("DELETE FROM `weapon_houses` WHERE `houseid` = '%d'", HouseData[houseid][houseID]));
+    return 1;
+}
+
+Dialog:House_Menu(playerid, response, listitem, inputtext[])
+{
+    if(response) {
+        switch(listitem){
+            case 0:{
+                cmd_lock(playerid, "");
+            }
+            case 1:{
+                cmd_storage(playerid, "");
+            }
+            case 2:{
+                cmd_furniture(playerid, "");
+            }
+            case 3:{
+                cmd_switch(playerid, "");
+            }
+            case 4:{
+                cmd_abandon(playerid, "");
+            }
+        }
+    }
     return 1;
 }
 
@@ -12266,11 +12290,11 @@ Function:OnQueryFinished(extraid, threadid, race_check)
                 if(is_registered == 1)
                 {
                     AccountData[extraid][pLoginTimer] = defer refuseLogin(extraid);
-                    Dialog_Show(extraid, LoginScreen, DIALOG_STYLE_PASSWORD, "LOGIN", ""WHITE"Selamat datang kembali "YELLOW"%s.\n"WHITE"Versi Server: "COL_GREEN"%s\n\n"WHITE"Anda di beri waktu "YELLOW"5 menit "WHITE"untuk login, atau akan di keluarkan dari server.\nSilahkan login dengan memasukkan password ke kolom di bawah ini", "Masuk", "Keluar", ReturnName(extraid,0), SERVER_REVISION);
+                    Dialog_Show(extraid, LoginScreen, DIALOG_STYLE_PASSWORD, "Login to Metroplex Roleplay", ""WHITE"Selamat datang kembali "YELLOW"%s.\n"WHITE"Versi Server: "COL_GREEN"%s\n\n"WHITE"Anda di beri waktu "YELLOW"5 menit "WHITE"untuk login, atau akan di keluarkan dari server.\nSilahkan login dengan memasukkan password ke kolom di bawah ini", "Masuk", "Keluar", ReturnName(extraid,0), SERVER_REVISION);
                 }
                 else
                 {
-                    Dialog_Show(extraid, RegisterScreen, DIALOG_STYLE_PASSWORD, "REGISTER", ""WHITE"Selamat datang di Metroplex Roleplay "YELLOW"%s"WHITE".\n\nMasukkan password untuk mendaftarkan akun: (password minimal 8 sampai dengan 32 karakter).", "Daftarkan", "Keluar", ReturnName(extraid));
+                    Dialog_Show(extraid, RegisterScreen, DIALOG_STYLE_PASSWORD, "Register to Metroplex Roleplay", ""WHITE"Selamat datang di Metroplex Roleplay "YELLOW"%s"WHITE".\n\nMasukkan password untuk mendaftarkan akun: (password minimal 8 sampai dengan 32 karakter).", "Daftarkan", "Keluar", ReturnName(extraid));
                 }
             }
             else 
@@ -12978,8 +13002,8 @@ Function:SpawnTimer(playerid)
         }
 
         //SendServerMessage(playerid, "Welcome back again, "YELLOW"%s"WHITE", your last login was ("LIGHTBLUE"%s"WHITE").", ReturnName(playerid, 0), GetDuration(gettime()-AccountData[playerid][pLoginDate]));
-        SendClientMessageEx(playerid, -1, "You have selected to play as "YELLOW"%s.", ReturnName(playerid, 1));
-        SendClientMessageEx(playerid, -1, "Your last login was "YELLOW"%s", GetDuration(gettime()-AccountData[playerid][pLoginDate]));
+        SendClientMessageEx(playerid, -1, "You have selected to roleplay as "COL_LIGHTGREEN"%s.", ReturnName(playerid, 1));
+        SendClientMessageEx(playerid, -1, "This character last login was "COL_LIGHTGREEN"%s", GetDuration(gettime()-AccountData[playerid][pLoginDate]));
 
         if(PlayerData[playerid][pCanPaycheck])
             SendCustomMessage(playerid, "PAYCHECK", "Paycheck sudah dapat anda ambil di Bank atau ATM (/atm).");
@@ -13050,7 +13074,7 @@ Function:BusinessQueue(playerid)
         time = cache_get_field_int(i, "Date");
         id = cache_get_field_int(i, "ID");
 
-        SendCustomMessage(playerid, "BUSINESS", "Your business has been automatically sold because your character is not login for "YELLOW"15 day");
+        SendCustomMessage(playerid, "BUSINESS", "Your business has been automatically sold because your character is not login for "YELLOW"15 days");
         SendCustomMessage(playerid, "BUSINESS", "Business "YELLOW"%s"WHITE" -> ID: "YELLOW"%d"WHITE" -> sold on: "COL_RED"%s.", message, id, ConvertTimestamp(Timestamp:time));
     }
     mysql_tquery(g_iHandle, sprintf("DELETE FROM `business_queue` WHERE `Username` = '%s'", ReturnName(playerid, 1)));
@@ -13067,7 +13091,7 @@ Function:HouseQueue(playerid)
         time = cache_get_field_int(i, "Date");
         id = cache_get_field_int(i, "ID");
 
-        SendCustomMessage(playerid, "HOUSE", "Your house has been automatically sold because your character is not login for "YELLOW"15 day");
+        SendCustomMessage(playerid, "HOUSE", "Your house has been automatically sold because your character is not login for "YELLOW"15 days");
         SendCustomMessage(playerid, "HOUSE", "House Addres "YELLOW"%s"WHITE" -> ID: "YELLOW"%d"WHITE" -> sold on: "COL_RED"%s.", location, id, ConvertTimestamp(Timestamp:time));
     }
     mysql_tquery(g_iHandle, sprintf("DELETE FROM `house_queue` WHERE `Username` = '%s'", ReturnName(playerid, 1)));
@@ -13507,12 +13531,12 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
             {
                 new Float:surplusdmg = amount+0.2;
                 SetHealth(playerid, health-surplusdmg);
-                AddDamage(playerid, (bodypart - 3), weaponid);
+                AddDamage(playerid, (bodypart - 3), weaponid, surplusdmg);
             }
             else if(weaponid >= 0  && weaponid <= 8 && armour >= 0 && !PlayerGuns[issuerid][g_aWeaponSlots[weaponid]][weapon_surplus])
             {
                 SetHealth(playerid, health-amount);
-                AddDamage(playerid, (bodypart - 3), weaponid);
+                AddDamage(playerid, (bodypart - 3), weaponid, amount);
             }
             else if(22 <= weaponid <= 46)
             {
@@ -20179,6 +20203,7 @@ CMD:housecmds(playerid, params[])
     SendClientMessage(playerid, COLOR_CLIENT, "HOUSES:"WHITE" /doorbell, /switch.");
     return 1;
 }
+
 /*
 CMD:buymats(playerid, params[])
     return cmd_buymaterials(playerid, params);
@@ -20644,6 +20669,22 @@ CMD:switch(playerid, params[])
         return 1;
     }
     SendErrorMessage(playerid, "You must be in a house to use the lights.");
+    return 1;
+}
+
+CMD:housemenu(playerid, params[])
+{
+    static
+        houseid = -1;
+    if((houseid = House_Inside(playerid)) != -1) 
+    {
+        if(House_IsOwner(playerid, houseid))
+        {
+            Dialog_Show(playerid, House_Menu, DIALOG_STYLE_LIST, "House Menu", "House Lock\nStorage\nFurniture\nSwitch\n"RED"Abandon", "Select", "Cancel");
+        }
+        return 1;
+    }
+    SendErrorMessage(playerid, "You are not in range of your house interior.");
     return 1;
 }
 
@@ -34005,7 +34046,7 @@ Dialog:LoginScreen(playerid, response, listitem, inputtext[])
         return KickEx(playerid);
 
     if(isnull(inputtext))
-        return Dialog_Show(playerid, LoginScreen, DIALOG_STYLE_PASSWORD, "LOGIN", ""WHITE"Selamat datang kembali "YELLOW"%s\n"WHITE"Versi Server: "COL_GREEN"%s\n\n"WHITE"Anda di beri waktu "YELLOW"5 menit "WHITE"untuk login, atau akan di keluarkan dari server.\nSilahkan login dengan memasukkan password ke kolom di bawah ini\n\nWARNING: Masukkan password dengan benar, anda baru saja tidak memasukkan password.", "Masuk", "Keluar", ReturnName(playerid,0), SERVER_REVISION);
+        return Dialog_Show(playerid, LoginScreen, DIALOG_STYLE_PASSWORD, "Login to Metroplex Roleplay", ""WHITE"Selamat datang kembali "YELLOW"%s\n"WHITE"Versi Server: "COL_GREEN"%s\n\n"WHITE"Anda di beri waktu "YELLOW"5 menit "WHITE"untuk login, atau akan di keluarkan dari server.\nSilahkan login dengan memasukkan password ke kolom di bawah ini\n\nWARNING: Masukkan password dengan benar, anda baru saja tidak memasukkan password.", "Masuk", "Keluar", ReturnName(playerid,0), SERVER_REVISION);
 
     new hash[65];
     SHA256_PassHash(inputtext, AccountData[playerid][pSalt], hash, sizeof(hash));
@@ -34018,7 +34059,7 @@ Dialog:LoginScreen(playerid, response, listitem, inputtext[])
             KickEx(playerid);
         }
         else {
-            Dialog_Show(playerid, LoginScreen, DIALOG_STYLE_PASSWORD, "LOGIN", ""WHITE"Selamat datang kembali "YELLOW"%s\n"WHITE"Versi Server: "COL_GREEN"%s\n\n"WHITE"Anda di beri waktu "YELLOW"5 menit "WHITE"untuk login, atau akan di keluarkan dari server.\nSilahkan login dengan memasukkan password ke kolom di bawah ini\n\n"COL_LIGHTRED"SECURITY: "WHITE"Kesempatan login tersisa "YELLOW"%d"WHITE"/"COL_RED"3 "WHITE"kali lagi.", "Masuk", "Keluar", ReturnName(playerid,0), SERVER_REVISION, AccountData[playerid][pLoginAttempts]);
+            Dialog_Show(playerid, LoginScreen, DIALOG_STYLE_PASSWORD, "Login to Metroplex Roleplay", ""WHITE"Selamat datang kembali "YELLOW"%s\n"WHITE"Versi Server: "COL_GREEN"%s\n\n"WHITE"Anda di beri waktu "YELLOW"5 menit "WHITE"untuk login, atau akan di keluarkan dari server.\nSilahkan login dengan memasukkan password ke kolom di bawah ini\n\n"COL_LIGHTRED"SECURITY: "WHITE"Kesempatan login tersisa "YELLOW"%d"WHITE"/"COL_RED"3 "WHITE"kali lagi.", "Masuk", "Keluar", ReturnName(playerid,0), SERVER_REVISION, AccountData[playerid][pLoginAttempts]);
             ShowPlayerFooter(playerid, "Password salah, coba lagi.", 1000);
         }
         return 1;

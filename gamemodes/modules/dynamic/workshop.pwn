@@ -59,7 +59,7 @@ stock Workshop_Create(playerid, price, name[])
 			WorkshopData[id][wToggle] = 0;
 			
 			WorkshopData[id][wPickup] = CreateDynamicPickup(1239, 23, WorkshopData[id][wPos][0], WorkshopData[id][wPos][1], WorkshopData[id][wPos][2]);
-			WorkshopData[id][wLabel] = CreateDynamic3DTextLabel("Workshop Point", -1, WorkshopData[id][wPos][0], WorkshopData[id][wPos][1], WorkshopData[id][wPos][2]+0.5, 7.0);
+			WorkshopData[id][wLabel] = CreateDynamic3DTextLabel(sprintf("[Workshop ID: %d]\n"WHITE"Owner: "YELLOW"%s", NormalName(playerid)), COLOR_CLIENT, WorkshopData[id][wPos][0], WorkshopData[id][wPos][1], WorkshopData[id][wPos][2]+0.5, 7.0);
 			WorkshopData[id][wBoardObject] = CreateDynamicObject(18244, WorkshopData[id][wBoard][0], WorkshopData[id][wBoard][1], WorkshopData[id][wBoard][2], 0,0,0);
 			SetDynamicObjectMaterialText(WorkshopData[id][wBoardObject], 0, WorkshopData[id][wText], OBJECT_MATERIAL_SIZE_512x256, "Ariel", 32, 1, -1, 0xFF000000, 1);
 			Iter_Add(Workshop, id);
@@ -100,7 +100,7 @@ stock Workshop_Refresh(id)
 		else format(str, sizeof(str), "This workshop is for {FF0000}sale{FFFFFF}\nPrice: {00FF00}%s{FFFFFF}\n\nType /buy to buy this", FormatNumber(after_inflation_price));
 
         WorkshopData[id][wPickup] = CreateDynamicPickup(1239, 23, WorkshopData[id][wPos][0], WorkshopData[id][wPos][1], WorkshopData[id][wPos][2]);
-		WorkshopData[id][wLabel] = CreateDynamic3DTextLabel("Workshop Point", -1, WorkshopData[id][wPos][0], WorkshopData[id][wPos][1], WorkshopData[id][wPos][2]+0.5, 7.0);
+		WorkshopData[id][wLabel] = CreateDynamic3DTextLabel(sprintf("[Workshop Point ID: %d]", id), COLOR_CLIENT, WorkshopData[id][wPos][0], WorkshopData[id][wPos][1], WorkshopData[id][wPos][2]+0.5, 7.0);
 		WorkshopData[id][wBoardObject] = CreateDynamicObject(18244, WorkshopData[id][wBoard][0], WorkshopData[id][wBoard][1], WorkshopData[id][wBoard][2], WorkshopData[id][wBoard][3], WorkshopData[id][wBoard][4], WorkshopData[id][wBoard][5]);
         SetDynamicObjectMaterialText(WorkshopData[id][wBoardObject], 0, str, OBJECT_MATERIAL_SIZE_512x256, "Ariel", 32, 1, -1, 0xFF000000, 1);
         Workshop_Save(id);
