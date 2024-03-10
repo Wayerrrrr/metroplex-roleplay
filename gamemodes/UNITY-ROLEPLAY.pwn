@@ -749,7 +749,7 @@ GetMissCallCount(playerid)
 ShowMissCallList(playerid)
 {
     if(!GetMissCallCount(playerid))
-        return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, "Miss Call List", "There is nothing miss call on your phone.", "Close", "");
+        return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, "Miss Call Log", "There is nothing miss call on your phone.", "Close", "");
 
     new
         misscall[128];
@@ -758,7 +758,7 @@ ShowMissCallList(playerid)
         strcat(misscall, sprintf("%s", misscallList[playerid][z]));
         strcat(misscall, "\n");
     }
-    Dialog_Show(playerid, MissCallList, DIALOG_STYLE_LIST, "Miss Call List", misscall, "Clear", "Close");
+    Dialog_Show(playerid, MissCallList, DIALOG_STYLE_LIST, "Miss Call Log", misscall, "Clear", "Close");
     return 1;
 }
 
@@ -6878,7 +6878,7 @@ Business_Refresh(bizid)
         }
         if(BusinessData[bizid][bizPointPos][0] != 0.0 && BusinessData[bizid][bizPointPos][1] != 0.0 && BusinessData[bizid][bizPointPos][2] != 0.0)
         {
-            format(string, sizeof(string), TURQUOISE_1"[id: %d]"COL_GREEN"\nBusiness Buy Point\n"WHITE"Use '/buy' to buy");
+            format(string, sizeof(string), TURQUOISE_1"[id: %d]"COL_GREEN"\nBusiness Buy Point\n"WHITE"Use '/buy' to buy", bizid);
             BusinessData[bizid][bizPointPickup] = CreateDynamicPickup(1274, 23, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]);
             BusinessData[bizid][bizPointText3D] = CreateDynamic3DTextLabel(string, -1, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]+0.5, 3.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
         }
@@ -9288,6 +9288,864 @@ IsValidRoleplayName(const name[]) {
         else if((name[i] < 'A' || name[i] > 'Z') && (name[i] < 'a' || name[i] > 'z') && name[i] != '_' && name[i] != '.')
             return 0;
     }
+    return 1;
+}
+CreateRegisterTextDraw(playerid)
+{
+    register_name[playerid] = CreatePlayerTextDraw(playerid, 26.000, 109.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_name[playerid], 116.000, 18.000);
+    PlayerTextDrawAlignment(playerid, register_name[playerid], 1);
+    PlayerTextDrawColor(playerid, register_name[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_name[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_name[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_name[playerid], 255);
+    PlayerTextDrawFont(playerid, register_name[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_name[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_name[playerid], 1);
+
+    register_amerika[playerid] = CreatePlayerTextDraw(playerid, 93.000, 134.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_amerika[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_amerika[playerid], 1);
+    PlayerTextDrawColor(playerid, register_amerika[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_amerika[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_amerika[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_amerika[playerid], 255);
+    PlayerTextDrawFont(playerid, register_amerika[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_amerika[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_amerika[playerid], 1);
+
+    register_pria[playerid] = CreatePlayerTextDraw(playerid, 93.000, 181.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_pria[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_pria[playerid], 1);
+    PlayerTextDrawColor(playerid, register_pria[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_pria[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_pria[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_pria[playerid], 255);
+    PlayerTextDrawFont(playerid, register_pria[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_pria[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_pria[playerid], 1);
+
+    register_asia[playerid] = CreatePlayerTextDraw(playerid, 93.000, 162.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_asia[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_asia[playerid], 1);
+    PlayerTextDrawColor(playerid, register_asia[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_asia[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_asia[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_asia[playerid], 255);
+    PlayerTextDrawFont(playerid, register_asia[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_asia[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_asia[playerid], 1);
+
+    register_afrika_amerika[playerid] = CreatePlayerTextDraw(playerid, 93.000, 148.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_afrika_amerika[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_afrika_amerika[playerid], 1);
+    PlayerTextDrawColor(playerid, register_afrika_amerika[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_afrika_amerika[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_afrika_amerika[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_afrika_amerika[playerid], 255);
+    PlayerTextDrawFont(playerid, register_afrika_amerika[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_afrika_amerika[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_afrika_amerika[playerid], 1);
+
+    register_wanita[playerid] = CreatePlayerTextDraw(playerid, 93.000, 195.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_wanita[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_wanita[playerid], 1);
+    PlayerTextDrawColor(playerid, register_wanita[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_wanita[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_wanita[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_wanita[playerid], 255);
+    PlayerTextDrawFont(playerid, register_wanita[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_wanita[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_wanita[playerid], 1);
+
+    register_deskripsi[playerid] = CreatePlayerTextDraw(playerid, 32.000, 337.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_deskripsi[playerid], 120.000, 34.000);
+    PlayerTextDrawAlignment(playerid, register_deskripsi[playerid], 1);
+    PlayerTextDrawColor(playerid, register_deskripsi[playerid], -1196114689);
+    PlayerTextDrawSetShadow(playerid, register_deskripsi[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_deskripsi[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_deskripsi[playerid], 255);
+    PlayerTextDrawFont(playerid, register_deskripsi[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_deskripsi[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_deskripsi[playerid], 1);
+
+    register_origin_name[playerid] = CreatePlayerTextDraw(playerid, 108.000, 318.000, "United States");
+    PlayerTextDrawLetterSize(playerid, register_origin_name[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_origin_name[playerid], 1);
+    PlayerTextDrawColor(playerid, register_origin_name[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_origin_name[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_origin_name[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_origin_name[playerid], 150);
+    PlayerTextDrawFont(playerid, register_origin_name[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_origin_name[playerid], 1);
+
+    register_skin_kiri[playerid] = CreatePlayerTextDraw(playerid, 93.000, 219.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_skin_kiri[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_skin_kiri[playerid], 1);
+    PlayerTextDrawColor(playerid, register_skin_kiri[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_skin_kiri[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_skin_kiri[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_skin_kiri[playerid], 255);
+    PlayerTextDrawFont(playerid, register_skin_kiri[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_skin_kiri[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_skin_kiri[playerid], 1);
+
+    register_skin_kanan[playerid] = CreatePlayerTextDraw(playerid, 150.000, 219.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_skin_kanan[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_skin_kanan[playerid], 1);
+    PlayerTextDrawColor(playerid, register_skin_kanan[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_skin_kanan[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_skin_kanan[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_skin_kanan[playerid], 255);
+    PlayerTextDrawFont(playerid, register_skin_kanan[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_skin_kanan[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_skin_kanan[playerid], 1);
+
+    register_skin_index[playerid] = CreatePlayerTextDraw(playerid, 118.000, 221.000, "Skin 30");
+    PlayerTextDrawLetterSize(playerid, register_skin_index[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_skin_index[playerid], 1);
+    PlayerTextDrawColor(playerid, register_skin_index[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_skin_index[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_skin_index[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_skin_index[playerid], 150);
+    PlayerTextDrawFont(playerid, register_skin_index[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_skin_index[playerid], 1);
+
+    register_tingbad_kiri[playerid] = CreatePlayerTextDraw(playerid, 93.000, 235.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_tingbad_kiri[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_tingbad_kiri[playerid], 1);
+    PlayerTextDrawColor(playerid, register_tingbad_kiri[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_tingbad_kiri[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_tingbad_kiri[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_tingbad_kiri[playerid], 255);
+    PlayerTextDrawFont(playerid, register_tingbad_kiri[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_tingbad_kiri[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_tingbad_kiri[playerid], 1);
+
+    register_tingbad_kanan[playerid] = CreatePlayerTextDraw(playerid, 150.000, 235.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_tingbad_kanan[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_tingbad_kanan[playerid], 1);
+    PlayerTextDrawColor(playerid, register_tingbad_kanan[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_tingbad_kanan[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_tingbad_kanan[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_tingbad_kanan[playerid], 255);
+    PlayerTextDrawFont(playerid, register_tingbad_kanan[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_tingbad_kanan[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_tingbad_kanan[playerid], 1);
+
+    register_tingbad_index[playerid] = CreatePlayerTextDraw(playerid, 118.000, 237.000, "185 cm");
+    PlayerTextDrawLetterSize(playerid, register_tingbad_index[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_tingbad_index[playerid], 1);
+    PlayerTextDrawColor(playerid, register_tingbad_index[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_tingbad_index[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_tingbad_index[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_tingbad_index[playerid], 150);
+    PlayerTextDrawFont(playerid, register_tingbad_index[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_tingbad_index[playerid], 1);
+
+    register_berat_kiri[playerid] = CreatePlayerTextDraw(playerid, 93.000, 251.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_berat_kiri[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_berat_kiri[playerid], 1);
+    PlayerTextDrawColor(playerid, register_berat_kiri[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_berat_kiri[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_berat_kiri[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_berat_kiri[playerid], 255);
+    PlayerTextDrawFont(playerid, register_berat_kiri[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_berat_kiri[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_berat_kiri[playerid], 1);
+
+    register_berat_kanan[playerid] = CreatePlayerTextDraw(playerid, 150.000, 251.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_berat_kanan[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_berat_kanan[playerid], 1);
+    PlayerTextDrawColor(playerid, register_berat_kanan[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_berat_kanan[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_berat_kanan[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_berat_kanan[playerid], 255);
+    PlayerTextDrawFont(playerid, register_berat_kanan[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_berat_kanan[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_berat_kanan[playerid], 1);
+
+    register_berat_index[playerid] = CreatePlayerTextDraw(playerid, 118.000, 253.000, "50 kg");
+    PlayerTextDrawLetterSize(playerid, register_berat_index[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_berat_index[playerid], 1);
+    PlayerTextDrawColor(playerid, register_berat_index[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_berat_index[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_berat_index[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_berat_index[playerid], 150);
+    PlayerTextDrawFont(playerid, register_berat_index[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_berat_index[playerid], 1);
+
+    register_tanggal_kiri[playerid] = CreatePlayerTextDraw(playerid, 93.000, 300.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_tanggal_kiri[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_tanggal_kiri[playerid], 1);
+    PlayerTextDrawColor(playerid, register_tanggal_kiri[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_tanggal_kiri[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_tanggal_kiri[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_tanggal_kiri[playerid], 255);
+    PlayerTextDrawFont(playerid, register_tanggal_kiri[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_tanggal_kiri[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_tanggal_kiri[playerid], 1);
+
+    register_tanggal_kanan[playerid] = CreatePlayerTextDraw(playerid, 150.000, 300.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_tanggal_kanan[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_tanggal_kanan[playerid], 1);
+    PlayerTextDrawColor(playerid, register_tanggal_kanan[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_tanggal_kanan[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_tanggal_kanan[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_tanggal_kanan[playerid], 255);
+    PlayerTextDrawFont(playerid, register_tanggal_kanan[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_tanggal_kanan[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_tanggal_kanan[playerid], 1);
+
+    register_tanggal_index[playerid] = CreatePlayerTextDraw(playerid, 118.000, 302.000, "17");
+    PlayerTextDrawLetterSize(playerid, register_tanggal_index[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_tanggal_index[playerid], 1);
+    PlayerTextDrawColor(playerid, register_tanggal_index[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_tanggal_index[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_tanggal_index[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_tanggal_index[playerid], 150);
+    PlayerTextDrawFont(playerid, register_tanggal_index[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_tanggal_index[playerid], 1);
+
+    register_usia_kiri[playerid] = CreatePlayerTextDraw(playerid, 93.000, 267.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_usia_kiri[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_usia_kiri[playerid], 1);
+    PlayerTextDrawColor(playerid, register_usia_kiri[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_usia_kiri[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_usia_kiri[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_usia_kiri[playerid], 255);
+    PlayerTextDrawFont(playerid, register_usia_kiri[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_usia_kiri[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_usia_kiri[playerid], 1);
+
+    register_usia_kanan[playerid] = CreatePlayerTextDraw(playerid, 150.000, 267.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_usia_kanan[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_usia_kanan[playerid], 1);
+    PlayerTextDrawColor(playerid, register_usia_kanan[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_usia_kanan[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_usia_kanan[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_usia_kanan[playerid], 255);
+    PlayerTextDrawFont(playerid, register_usia_kanan[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_usia_kanan[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_usia_kanan[playerid], 1);
+
+    register_usia_index[playerid] = CreatePlayerTextDraw(playerid, 118.000, 269.000, "18 Tahun");
+    PlayerTextDrawLetterSize(playerid, register_usia_index[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_usia_index[playerid], 1);
+    PlayerTextDrawColor(playerid, register_usia_index[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_usia_index[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_usia_index[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_usia_index[playerid], 150);
+    PlayerTextDrawFont(playerid, register_usia_index[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_usia_index[playerid], 1);
+
+    register_buat_karakter[playerid] = CreatePlayerTextDraw(playerid, 547.000, 364.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_buat_karakter[playerid], 90.000, 23.000);
+    PlayerTextDrawAlignment(playerid, register_buat_karakter[playerid], 1);
+    PlayerTextDrawColor(playerid, register_buat_karakter[playerid], 1145324799);
+    PlayerTextDrawSetShadow(playerid, register_buat_karakter[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_buat_karakter[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_buat_karakter[playerid], 255);
+    PlayerTextDrawFont(playerid, register_buat_karakter[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_buat_karakter[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_buat_karakter[playerid], 1);
+
+    register_cancel[playerid] = CreatePlayerTextDraw(playerid, 547.000, 389.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_cancel[playerid], 90.000, 23.000);
+    PlayerTextDrawAlignment(playerid, register_cancel[playerid], 1);
+    PlayerTextDrawColor(playerid, register_cancel[playerid], 1145324799);
+    PlayerTextDrawSetShadow(playerid, register_cancel[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_cancel[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_cancel[playerid], 255);
+    PlayerTextDrawFont(playerid, register_cancel[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_cancel[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_cancel[playerid], 1);
+
+    register_bulan_kiri[playerid] = CreatePlayerTextDraw(playerid, 93.000, 284.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_bulan_kiri[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_bulan_kiri[playerid], 1);
+    PlayerTextDrawColor(playerid, register_bulan_kiri[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_bulan_kiri[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_bulan_kiri[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_bulan_kiri[playerid], 255);
+    PlayerTextDrawFont(playerid, register_bulan_kiri[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_bulan_kiri[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_bulan_kiri[playerid], 1);
+
+    register_bulan_kanan[playerid] = CreatePlayerTextDraw(playerid, 150.000, 284.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_bulan_kanan[playerid], 10.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_bulan_kanan[playerid], 1);
+    PlayerTextDrawColor(playerid, register_bulan_kanan[playerid], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_bulan_kanan[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_bulan_kanan[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_bulan_kanan[playerid], 255);
+    PlayerTextDrawFont(playerid, register_bulan_kanan[playerid], 4);
+    PlayerTextDrawSetProportional(playerid, register_bulan_kanan[playerid], 1);
+    PlayerTextDrawSetSelectable(playerid, register_bulan_kanan[playerid], 1);
+
+    register_bulan_index[playerid] = CreatePlayerTextDraw(playerid, 118.000, 286.000, "January");
+    PlayerTextDrawLetterSize(playerid, register_bulan_index[playerid], 0.149, 0.798);
+    PlayerTextDrawAlignment(playerid, register_bulan_index[playerid], 1);
+    PlayerTextDrawColor(playerid, register_bulan_index[playerid], -1);
+    PlayerTextDrawSetShadow(playerid, register_bulan_index[playerid], 0);
+    PlayerTextDrawSetOutline(playerid, register_bulan_index[playerid], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_bulan_index[playerid], 150);
+    PlayerTextDrawFont(playerid, register_bulan_index[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, register_bulan_index[playerid], 1);
+
+    register_textdraw[playerid][0] = CreatePlayerTextDraw(playerid, 23.000, 85.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][0], 139.000, 290.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][0], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][0], 538320127);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][0], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][0], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][0], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][0], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][0], 1);
+
+    register_textdraw[playerid][1] = CreatePlayerTextDraw(playerid, 26.000, 101.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][1], 134.000, 1.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][1], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][1], -16776961);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][1], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][1], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][1], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][1], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][1], 1);
+
+    register_textdraw[playerid][2] = CreatePlayerTextDraw(playerid, 65.000, 88.000, "NEW CHARACTER");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][2], 0.219, 1.098);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][2], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][2], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][2], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][2], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][2], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][2], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][2], 1);
+
+    register_textdraw[playerid][3] = CreatePlayerTextDraw(playerid, 29.000, 113.000, "Tyrone_Leak");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][3], 0.220, 1.099);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][3], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][3], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][3], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][3], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][3], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][3], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][3], 1);
+
+    register_textdraw[playerid][4] = CreatePlayerTextDraw(playerid, 144.000, 109.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][4], 16.000, 18.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][4], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][4], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][4], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][4], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][4], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][4], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][4], 1);
+
+    register_textdraw[playerid][5] = CreatePlayerTextDraw(playerid, 150.000, 113.000, "?");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][5], 0.220, 1.099);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][5], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][5], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][5], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][5], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][5], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][5], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][5], 1);
+
+    register_textdraw[playerid][6] = CreatePlayerTextDraw(playerid, 26.000, 316.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][6], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][6], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][6], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][6], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][6], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][6], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][6], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][6], 1);
+
+    register_textdraw[playerid][7] = CreatePlayerTextDraw(playerid, 33.000, 314.000, "Origin");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][7], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][7], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][7], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][7], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][7], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][7], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][7], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][7], 1);
+
+    register_textdraw[playerid][8] = CreatePlayerTextDraw(playerid, 144.000, 109.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][8], 16.000, 18.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][8], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][8], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][8], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][8], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][8], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][8], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][8], 1);
+
+    register_textdraw[playerid][9] = CreatePlayerTextDraw(playerid, 30.000, 334.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][9], 125.000, 34.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][9], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][9], -1196114689);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][9], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][9], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][9], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][9], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][9], 1);
+    PlayerTextDrawSetSelectable(playerid, register_textdraw[playerid][9], 1);
+
+    register_textdraw[playerid][10] = CreatePlayerTextDraw(playerid, 106.000, 134.000, "Amerika");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][10], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][10], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][10], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][10], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][10], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][10], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][10], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][10], 1);
+
+    register_textdraw[playerid][11] = CreatePlayerTextDraw(playerid, 106.000, 181.000, "Pria");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][11], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][11], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][11], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][11], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][11], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][11], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][11], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][11], 1);
+
+    register_textdraw[playerid][12] = CreatePlayerTextDraw(playerid, 26.000, 133.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][12], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][12], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][12], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][12], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][12], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][12], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][12], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][12], 1);
+
+    register_textdraw[playerid][13] = CreatePlayerTextDraw(playerid, 33.000, 131.000, "Ras");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][13], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][13], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][13], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][13], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][13], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][13], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][13], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][13], 1);
+
+    register_textdraw[playerid][14] = CreatePlayerTextDraw(playerid, 106.000, 162.000, "Asia");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][14], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][14], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][14], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][14], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][14], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][14], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][14], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][14], 1);
+
+    register_textdraw[playerid][15] = CreatePlayerTextDraw(playerid, 106.000, 148.000, "Afrika Amerika");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][15], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][15], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][15], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][15], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][15], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][15], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][15], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][15], 1);
+
+    register_textdraw[playerid][16] = CreatePlayerTextDraw(playerid, 26.000, 182.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][16], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][16], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][16], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][16], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][16], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][16], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][16], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][16], 1);
+
+    register_textdraw[playerid][17] = CreatePlayerTextDraw(playerid, 33.000, 180.000, "Jenis Kelamin");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][17], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][17], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][17], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][17], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][17], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][17], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][17], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][17], 1);
+
+    register_textdraw[playerid][18] = CreatePlayerTextDraw(playerid, 106.000, 195.000, "Wanita");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][18], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][18], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][18], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][18], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][18], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][18], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][18], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][18], 1);
+
+    register_textdraw[playerid][19] = CreatePlayerTextDraw(playerid, 93.000, 316.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][19], 67.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][19], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][19], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][19], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][19], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][19], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][19], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][19], 1);
+    PlayerTextDrawSetSelectable(playerid, register_textdraw[playerid][19], 1);
+
+    register_textdraw[playerid][20] = CreatePlayerTextDraw(playerid, 29.000, 365.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][20], 5.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][20], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][20], -1196114689);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][20], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][20], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][20], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][20], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][20], 1);
+    PlayerTextDrawSetSelectable(playerid, register_textdraw[playerid][20], 1);
+
+    register_textdraw[playerid][21] = CreatePlayerTextDraw(playerid, 149.000, 365.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][21], 7.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][21], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][21], -1196114689);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][21], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][21], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][21], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][21], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][21], 1);
+    PlayerTextDrawSetSelectable(playerid, register_textdraw[playerid][21], 1);
+
+    register_textdraw[playerid][22] = CreatePlayerTextDraw(playerid, 26.000, 219.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][22], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][22], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][22], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][22], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][22], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][22], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][22], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][22], 1);
+
+    register_textdraw[playerid][23] = CreatePlayerTextDraw(playerid, 33.000, 217.000, "Skin");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][23], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][23], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][23], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][23], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][23], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][23], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][23], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][23], 1);
+
+    register_textdraw[playerid][24] = CreatePlayerTextDraw(playerid, 95.000, 221.000, "<");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][24], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][24], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][24], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][24], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][24], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][24], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][24], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][24], 1);
+
+    register_textdraw[playerid][25] = CreatePlayerTextDraw(playerid, 105.000, 219.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][25], 43.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][25], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][25], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][25], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][25], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][25], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][25], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][25], 1);
+
+    register_textdraw[playerid][26] = CreatePlayerTextDraw(playerid, 152.000, 221.000, ">");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][26], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][26], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][26], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][26], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][26], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][26], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][26], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][26], 1);
+
+    register_textdraw[playerid][27] = CreatePlayerTextDraw(playerid, 26.000, 235.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][27], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][27], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][27], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][27], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][27], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][27], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][27], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][27], 1);
+
+    register_textdraw[playerid][28] = CreatePlayerTextDraw(playerid, 33.000, 233.000, "Tinggi Badan");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][28], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][28], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][28], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][28], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][28], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][28], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][28], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][28], 1);
+
+    register_textdraw[playerid][29] = CreatePlayerTextDraw(playerid, 95.000, 237.000, "<");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][29], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][29], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][29], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][29], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][29], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][29], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][29], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][29], 1);
+
+    register_textdraw[playerid][30] = CreatePlayerTextDraw(playerid, 105.000, 235.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][30], 43.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][30], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][30], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][30], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][30], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][30], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][30], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][30], 1);
+
+    register_textdraw[playerid][31] = CreatePlayerTextDraw(playerid, 152.000, 237.000, ">");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][31], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][31], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][31], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][31], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][31], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][31], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][31], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][31], 1);
+
+    register_textdraw[playerid][32] = CreatePlayerTextDraw(playerid, 26.000, 251.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][32], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][32], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][32], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][32], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][32], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][32], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][32], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][32], 1);
+
+    register_textdraw[playerid][33] = CreatePlayerTextDraw(playerid, 33.000, 249.000, "Berat Badan");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][33], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][33], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][33], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][33], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][33], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][33], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][33], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][33], 1);
+
+    register_textdraw[playerid][34] = CreatePlayerTextDraw(playerid, 95.000, 253.000, "<");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][34], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][34], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][34], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][34], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][34], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][34], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][34], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][34], 1);
+
+    register_textdraw[playerid][35] = CreatePlayerTextDraw(playerid, 105.000, 251.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][35], 43.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][35], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][35], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][35], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][35], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][35], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][35], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][35], 1);
+
+    register_textdraw[playerid][36] = CreatePlayerTextDraw(playerid, 152.000, 253.000, ">");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][36], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][36], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][36], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][36], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][36], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][36], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][36], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][36], 1);
+
+    register_textdraw[playerid][37] = CreatePlayerTextDraw(playerid, 26.000, 300.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][37], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][37], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][37], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][37], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][37], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][37], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][37], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][37], 1);
+
+    register_textdraw[playerid][38] = CreatePlayerTextDraw(playerid, 33.000, 298.000, "Tanggal Lahir");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][38], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][38], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][38], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][38], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][38], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][38], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][38], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][38], 1);
+
+    register_textdraw[playerid][39] = CreatePlayerTextDraw(playerid, 95.000, 302.000, "<");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][39], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][39], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][39], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][39], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][39], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][39], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][39], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][39], 1);
+
+    register_textdraw[playerid][40] = CreatePlayerTextDraw(playerid, 105.000, 300.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][40], 43.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][40], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][40], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][40], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][40], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][40], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][40], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][40], 1);
+
+    register_textdraw[playerid][41] = CreatePlayerTextDraw(playerid, 152.000, 302.000, ">");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][41], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][41], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][41], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][41], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][41], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][41], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][41], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][41], 1);
+
+    register_textdraw[playerid][42] = CreatePlayerTextDraw(playerid, 33.000, 336.000, "Deskripsi Penampilan Karakter");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][42], 0.168, 0.898);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][42], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][42], 255);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][42], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][42], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][42], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][42], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][42], 1);
+
+    register_textdraw[playerid][43] = CreatePlayerTextDraw(playerid, 26.000, 267.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][43], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][43], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][43], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][43], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][43], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][43], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][43], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][43], 1);
+
+    register_textdraw[playerid][44] = CreatePlayerTextDraw(playerid, 33.000, 265.000, "Usia");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][44], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][44], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][44], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][44], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][44], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][44], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][44], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][44], 1);
+
+    register_textdraw[playerid][45] = CreatePlayerTextDraw(playerid, 95.000, 269.000, "<");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][45], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][45], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][45], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][45], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][45], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][45], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][45], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][45], 1);
+
+    register_textdraw[playerid][46] = CreatePlayerTextDraw(playerid, 105.000, 267.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][46], 43.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][46], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][46], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][46], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][46], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][46], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][46], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][46], 1);
+
+    register_textdraw[playerid][47] = CreatePlayerTextDraw(playerid, 152.000, 269.000, ">");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][47], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][47], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][47], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][47], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][47], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][47], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][47], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][47], 1);
+
+    register_textdraw[playerid][48] = CreatePlayerTextDraw(playerid, 565.000, 371.000, "BUAT KARAKTER");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][48], 0.219, 1.098);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][48], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][48], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][48], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][48], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][48], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][48], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][48], 1);
+
+    register_textdraw[playerid][49] = CreatePlayerTextDraw(playerid, 580.000, 397.000, "CANCEL");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][49], 0.218, 1.098);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][49], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][49], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][49], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][49], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][49], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][49], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][49], 1);
+
+    register_textdraw[playerid][50] = CreatePlayerTextDraw(playerid, 26.000, 284.000, "LD_BEAT:chit");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][50], 6.000, 7.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][50], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][50], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][50], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][50], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][50], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][50], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][50], 1);
+
+    register_textdraw[playerid][51] = CreatePlayerTextDraw(playerid, 33.000, 282.000, "Bulan Lahir");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][51], 0.219, 0.999);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][51], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][51], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][51], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][51], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][51], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][51], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][51], 1);
+
+    register_textdraw[playerid][52] = CreatePlayerTextDraw(playerid, 95.000, 286.000, "<");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][52], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][52], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][52], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][52], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][52], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][52], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][52], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][52], 1);
+
+    register_textdraw[playerid][53] = CreatePlayerTextDraw(playerid, 105.000, 284.000, "LD_BUM:blkdot");
+    PlayerTextDrawTextSize(playerid, register_textdraw[playerid][53], 43.000, 11.000);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][53], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][53], 808201471);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][53], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][53], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][53], 255);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][53], 4);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][53], 1);
+
+    register_textdraw[playerid][54] = CreatePlayerTextDraw(playerid, 152.000, 286.000, ">");
+    PlayerTextDrawLetterSize(playerid, register_textdraw[playerid][54], 0.179, 0.798);
+    PlayerTextDrawAlignment(playerid, register_textdraw[playerid][54], 1);
+    PlayerTextDrawColor(playerid, register_textdraw[playerid][54], -1);
+    PlayerTextDrawSetShadow(playerid, register_textdraw[playerid][54], 0);
+    PlayerTextDrawSetOutline(playerid, register_textdraw[playerid][54], 0);
+    PlayerTextDrawBackgroundColor(playerid, register_textdraw[playerid][54], 150);
+    PlayerTextDrawFont(playerid, register_textdraw[playerid][54], 1);
+    PlayerTextDrawSetProportional(playerid, register_textdraw[playerid][54], 1);
     return 1;
 }
 timer MancingGagal[10000](playerid)
@@ -16268,16 +17126,47 @@ public OnPlayerSpawn(playerid)
             if(GetPVarInt(playerid, "SelectDia"))
             {
                 new str[64];
-                format(str, sizeof(str), "~b~~h~Nama~n~~w~%s", ReturnName(playerid));
-                PlayerTextDrawSetString(playerid, PlayerTextdraws[playerid][textdraw_registrasi][3], str);
+                format(str, sizeof(str), "%s", ReturnName(playerid));
+                PlayerTextDrawSetString(playerid, register_textdraw[playerid][3], str);
 
                 for (new i = 0; i < 20; i ++) {
                     SendClientMessage(playerid , -1, "");
                 }
 
-                for (new i = 0; i < 10; i ++) {
-                    PlayerTextDrawShow(playerid, PlayerTextdraws[playerid][textdraw_registrasi][i]);
-                }
+                for(new id; id  <55; id++)
+				{
+                    PlayerTextDrawShow(playerid, register_name[playerid]);
+                    PlayerTextDrawShow(playerid, register_amerika[playerid]);
+                    PlayerTextDrawShow(playerid, register_pria[playerid]);
+                    PlayerTextDrawShow(playerid, register_asia[playerid]);
+                    PlayerTextDrawShow(playerid, register_afrika_amerika[playerid]);
+                    PlayerTextDrawShow(playerid, register_wanita[playerid]);
+                    PlayerTextDrawShow(playerid, register_deskripsi[playerid]);
+                    PlayerTextDrawShow(playerid, register_origin_name[playerid]);
+                    PlayerTextDrawShow(playerid, register_skin_kiri[playerid]);
+                    PlayerTextDrawShow(playerid, register_skin_kanan[playerid]);
+                    PlayerTextDrawShow(playerid, register_skin_index[playerid]);
+                    PlayerTextDrawShow(playerid, register_tingbad_kiri[playerid]);
+                    PlayerTextDrawShow(playerid, register_tingbad_kanan[playerid]);
+                    PlayerTextDrawShow(playerid, register_tingbad_index[playerid]);
+                    PlayerTextDrawShow(playerid, register_berat_kiri[playerid]);
+                    PlayerTextDrawShow(playerid, register_berat_kanan[playerid]);
+                    PlayerTextDrawShow(playerid, register_berat_index[playerid]);
+                    PlayerTextDrawShow(playerid, register_tanggal_kiri[playerid]);
+                    PlayerTextDrawShow(playerid, register_tanggal_kanan[playerid]);
+                    PlayerTextDrawShow(playerid, register_tanggal_index[playerid]);
+                    PlayerTextDrawShow(playerid, register_usia_kiri[playerid]);
+                    PlayerTextDrawShow(playerid, register_usia_kanan[playerid]);
+                    PlayerTextDrawShow(playerid, register_usia_index[playerid]);
+                    PlayerTextDrawShow(playerid, register_bulan_kiri[playerid]);
+                    PlayerTextDrawShow(playerid, register_bulan_kanan[playerid]);
+                    PlayerTextDrawShow(playerid, register_bulan_index[playerid]);
+                    PlayerTextDrawShow(playerid, register_buat_karakter[playerid]);
+                    PlayerTextDrawShow(playerid, register_cancel[playerid]);
+					PlayerTextDrawShow(playerid, register_textdraw[playerid][id]);
+					SelectTextDraw(playerid, COLOR_RED);
+				}
+
                 PlayerData[playerid][pSkin] = 98;
                 SetPlayerSkinEx(playerid, 98);
 
@@ -17158,6 +18047,358 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
             Dialog_Show(playerid, Personal, DIALOG_STYLE_LIST, "Update",""WHITE"Jenis Kelamin\n{C0C0C0}Tanggal Lahir\n"WHITE"Asal Karakter\n{C0C0C0}Selesai!","Update","Kembali");
         }
 
+        if(playertextid == register_cancel[playerid])
+        {
+            Kick(playerid);
+        }
+        else if(playertextid == register_buat_karakter[playerid])
+	    {
+            if(!register_gender[playerid])
+            {
+                SendErrorMessage(playerid, "Anda belum memilih gender karakter anda.");
+            }
+            if(register_inputbulan[playerid] > 12 || register_inputbulan[playerid] < 1)
+            {
+                SendErrorMessage(playerid, "Mohon input bulan lahir terlebih dahulu.");
+            }
+            if(register_inputtanggal[playerid] > 31 || register_inputtanggal[playerid] < 1)
+            {
+                SendErrorMessage(playerid, "Mohon input tanggal lahir terlebih dahulu.");
+            }
+            if(!register_ras[playerid])
+            {
+                SendErrorMessage(playerid, "Mohon masukkan ras karakter anda terlebih dahulu.");
+            }
+            if(!register_inputtinggi[playerid])
+            {
+                SendErrorMessage(playerid, "Mohon input tinggi badan terlebih dahulu.");
+            }
+            if(!register_inputberat[playerid])
+            {
+                SendErrorMessage(playerid, "Mohon input berat badan terlebih dahulu.");
+            }
+            if(!register_inputusia[playerid])
+            {
+                SendErrorMessage(playerid, "Mohon input usia karakter anda terlebih dahulu.");
+            }
+
+            for(new id; id  <55; id++)
+			{
+				PlayerTextDrawHide(playerid, register_textdraw[playerid][id]);
+				CancelSelectTextDraw(playerid);
+			}
+            PlayerTextDrawHide(playerid, register_name[playerid]);
+			PlayerTextDrawHide(playerid, register_amerika[playerid]);
+			PlayerTextDrawHide(playerid, register_pria[playerid]);
+			PlayerTextDrawHide(playerid, register_asia[playerid]);
+			PlayerTextDrawHide(playerid, register_afrika_amerika[playerid]);
+			PlayerTextDrawHide(playerid, register_wanita[playerid]);
+			PlayerTextDrawHide(playerid, register_deskripsi[playerid]);
+			PlayerTextDrawHide(playerid, register_origin_name[playerid]);
+			PlayerTextDrawHide(playerid, register_skin_kiri[playerid]);
+			PlayerTextDrawHide(playerid, register_skin_kanan[playerid]);
+			PlayerTextDrawHide(playerid, register_skin_index[playerid]);
+			PlayerTextDrawHide(playerid, register_tingbad_kiri[playerid]);
+			PlayerTextDrawHide(playerid, register_tingbad_kanan[playerid]);
+			PlayerTextDrawHide(playerid, register_tingbad_index[playerid]);
+			PlayerTextDrawHide(playerid, register_berat_kiri[playerid]);
+			PlayerTextDrawHide(playerid, register_berat_kanan[playerid]);
+			PlayerTextDrawHide(playerid, register_berat_index[playerid]);
+			PlayerTextDrawHide(playerid, register_tanggal_kiri[playerid]);
+			PlayerTextDrawHide(playerid, register_tanggal_kanan[playerid]);
+			PlayerTextDrawHide(playerid, register_tanggal_index[playerid]);
+			PlayerTextDrawHide(playerid, register_usia_kiri[playerid]);
+			PlayerTextDrawHide(playerid, register_usia_kanan[playerid]);
+			PlayerTextDrawHide(playerid, register_usia_index[playerid]);
+			PlayerTextDrawHide(playerid, register_bulan_kiri[playerid]);
+			PlayerTextDrawHide(playerid, register_bulan_kanan[playerid]);
+			PlayerTextDrawHide(playerid, register_bulan_index[playerid]);
+			PlayerTextDrawHide(playerid, register_buat_karakter[playerid]);
+			PlayerTextDrawHide(playerid, register_cancel[playerid]);
+
+            for (new i = 0; i < 50; i ++) {
+                SendClientMessage(playerid, -1, "");
+            }
+
+            SetPVarInt(playerid, "SelectDia", 0);
+
+            ToggleGUIDisplay(playerid, true);
+            // ToggleRelationDisplay(playerid, true);
+
+            TextDrawShowForPlayer(playerid, gServerTextdraws[2]);
+
+            DisablePlayerCheckpoint(playerid);
+
+            PlayerData[playerid][pSkin] = GetPlayerSkin(playerid);
+            PlayerData[playerid][pCreated] = 1;
+            PlayerData[playerid][pTutorialTime] = 0;
+            PlayerData[playerid][pScore] = 1;
+            PlayerData[playerid][pMinutes] = 0;
+            PlayerData[playerid][pHour] = 0;
+            PlayerData[playerid][pMinute] = 0;
+            PlayerData[playerid][pSecond] = 0;
+            PlayerData[playerid][pLogged] = 1;
+            PlayerData[playerid][pIDCardExpired] = (gettime()+2629746);
+            SetHealth(playerid, 100);
+
+            PlayerData[playerid][pRegisterDate] = gettime();
+            mysql_tquery(g_iHandle, sprintf("UPDATE `characters` SET `RegisterDate`='%d' WHERE `ID`='%d';", PlayerData[playerid][pRegisterDate], PlayerData[playerid][pID]));
+
+            SetPlayerSkinEx(playerid, GetPlayerSkin(playerid));
+            TogglePlayerSpectating(playerid, false);
+
+            SetDefaultSpawn(playerid);
+            SQL_SaveAccounts(playerid);
+
+            SetPlayerScore(playerid,PlayerData[playerid][pScore]);
+
+            TogglePlayerControllable(playerid, 0);
+
+            PlayerData[playerid][pTutorialObjectGate] = CreateDynamicObject(19477,1642.66,-2326.82,15.9418,0.000,0.000,-90, playerid+1, 0, playerid,200.000,200.000);
+            SetDynamicObjectMaterialText(PlayerData[playerid][pTutorialObjectGate], 0, sprintf("Selamat datang ...\n\n"COL_GREEN"%s", ReturnName(playerid, 0)), 130, "Ariel", 30, 1, -1, -16777216, 1);
+            SetPlayerVirtualWorld(playerid, playerid+1);
+            SetTimerEx("DestroyObjectGate", 5000, false, "d", playerid);
+        }
+        else if(playertextid == register_pria[playerid])
+        {
+            register_gender[playerid] = 1;
+            PlayerTextDrawColor(playerid, register_pria[playerid], COLOR_RED);
+            PlayerTextDrawColor(playerid, register_wanita[playerid], 808201471);
+        }
+        else if(playertextid == register_wanita[playerid])
+        {
+            register_gender[playerid] = 2;
+            PlayerTextDrawColor(playerid, register_pria[playerid], 808201471);
+            PlayerTextDrawColor(playerid, register_wanita[playerid], COLOR_RED);
+        }
+        else if(playertextid == register_amerika[playerid])
+        {
+            register_ras[playerid] = 1;
+            PlayerTextDrawColor(playerid, register_amerika[playerid], COLOR_RED);
+            PlayerTextDrawColor(playerid, register_asia[playerid], 808201471);
+            PlayerTextDrawColor(playerid, register_afrika_amerika[playerid], 808201471);
+        }
+        else if(playertextid == register_afrika_amerika[playerid])
+        {
+            register_ras[playerid] = 2;
+            PlayerTextDrawColor(playerid, register_afrika_amerika[playerid], COLOR_RED);
+            PlayerTextDrawColor(playerid, register_amerika[playerid], 808201471);
+            PlayerTextDrawColor(playerid, register_asia[playerid], 808201471);
+        }
+        else if(playertextid == register_asia[playerid])
+        {
+            register_ras[playerid] = 3;
+            PlayerTextDrawColor(playerid, register_asia[playerid], COLOR_RED);
+            PlayerTextDrawColor(playerid, register_afrika_amerika[playerid], 808201471);
+            PlayerTextDrawColor(playerid, register_amerika[playerid], 808201471);
+        }
+        else if(playertextid == register_skin_kanan[playerid])
+        {
+            new skinid = GetPlayerSkin(playerid);
+
+            SetPlayerSkin(playerid, skinid+1);
+            new string[128];
+            format(string, sizeof(string), "Skin %d", GetPlayerSkin(playerid));
+            PlayerTextDrawSetString(playerid, register_skin_index[playerid], string);
+        }
+        else if(playertextid == register_skin_kiri[playerid])
+        {
+            new skinid = GetPlayerSkin(playerid);
+
+            SetPlayerSkin(playerid, skinid-1);
+            new string[128];
+            format(string, sizeof(string), "Skin %d", GetPlayerSkin(playerid));
+            PlayerTextDrawSetString(playerid, register_skin_index[playerid], string);
+        }
+        else if(playertextid == register_tingbad_kanan[playerid])
+        {
+            register_inputtinggi[playerid]++;
+            new string[128];
+            format(string, sizeof(string), "%d cm", register_inputtinggi[playerid]);
+            PlayerTextDrawSetString(playerid, register_tingbad_index[playerid], string);
+        }
+        else if(playertextid == register_tingbad_kiri[playerid])
+        {
+            register_inputtinggi[playerid]--;
+            new string[128];
+            format(string, sizeof(string), "%d cm", register_inputtinggi[playerid]);
+            PlayerTextDrawSetString(playerid, register_tingbad_index[playerid], string);
+        }
+        else if(playertextid == register_berat_kanan[playerid])
+        {
+            register_inputberat[playerid]++;
+            new string[128];
+            format(string, sizeof(string), "%d kg", register_inputberat[playerid]);
+            PlayerTextDrawSetString(playerid, register_berat_index[playerid], string);
+        }
+        else if(playertextid == register_berat_kiri[playerid])
+        {
+            register_inputberat[playerid]--;
+            new string[128];
+            format(string, sizeof(string), "%d kg", register_inputberat[playerid]);
+            PlayerTextDrawSetString(playerid, register_berat_index[playerid], string);
+        }
+        else if(playertextid == register_usia_kanan[playerid])
+        {
+            register_inputusia[playerid]++;
+            new string[128];
+            format(string, sizeof(string), "%d tahun", register_inputusia[playerid]);
+            PlayerTextDrawSetString(playerid, register_usia_index[playerid], string);
+        }
+        else if(playertextid == register_usia_kiri[playerid])
+        {
+            register_inputusia[playerid]--;
+            new string[128];
+            format(string, sizeof(string), "%d tahun", register_inputusia[playerid]);
+            PlayerTextDrawSetString(playerid, register_usia_index[playerid], string);
+        }
+        else if(playertextid == register_bulan_kanan[playerid])
+        {
+            register_inputbulan[playerid]++;
+            new string[128], bulan[64];
+
+            switch(register_inputbulan[playerid])
+            {
+                case 1:
+                {
+                    bulan = "January";
+                }
+                case 2:
+                {
+                    bulan = "February";
+                }
+                case 3:
+                {
+                    bulan = "March";
+                }
+                case 4:
+                {
+                    bulan = "April";
+                }
+                case 5:
+                {
+                    bulan = "May";
+                }
+                case 6:
+                {
+                    bulan = "June";
+                }
+                case 7:
+                {
+                    bulan = "July";
+                }
+                case 8:
+                {
+                    bulan = "August";
+                }
+                case 9:
+                {
+                    bulan = "September";
+                }
+                case 10:
+                {
+                    bulan = "October";
+                }
+                case 11:
+                {
+                    bulan = "November";
+                }
+                case 12:
+                {
+                    bulan = "December";
+                }
+                default: 
+                {
+                    bulan = "Unknown";
+                }
+
+            }
+            format(string, sizeof(string), "%s", bulan);
+            PlayerTextDrawSetString(playerid, register_bulan_index[playerid], string);
+        }
+        else if(playertextid == register_bulan_kiri[playerid])
+        {
+            register_inputbulan[playerid]--;
+            new string[128], bulan[64];
+
+            switch(register_inputbulan[playerid])
+            {
+                case 1:
+                {
+                    bulan = "January";
+                }
+                case 2:
+                {
+                    bulan = "February";
+                }
+                case 3:
+                {
+                    bulan = "March";
+                }
+                case 4:
+                {
+                    bulan = "April";
+                }
+                case 5:
+                {
+                    bulan = "May";
+                }
+                case 6:
+                {
+                    bulan = "June";
+                }
+                case 7:
+                {
+                    bulan = "July";
+                }
+                case 8:
+                {
+                    bulan = "August";
+                }
+                case 9:
+                {
+                    bulan = "September";
+                }
+                case 10:
+                {
+                    bulan = "October";
+                }
+                case 11:
+                {
+                    bulan = "November";
+                }
+                case 12:
+                {
+                    bulan = "December";
+                }
+                default: 
+                {
+                    bulan = "Unknown";
+                }
+
+            }
+            format(string, sizeof(string), "%s", bulan);
+            PlayerTextDrawSetString(playerid, register_bulan_index[playerid], string);
+        }
+        else if(playertextid == register_tanggal_kanan[playerid])
+        {
+            register_inputtanggal[playerid]++;
+            new string[128];
+            format(string, sizeof(string), "%d", register_inputtanggal[playerid]);
+            PlayerTextDrawSetString(playerid, register_tanggal_index[playerid], string);
+        }
+        else if(playertextid == register_tanggal_kiri[playerid])
+        {
+            register_inputtanggal[playerid]--;
+            new string[128];
+            format(string, sizeof(string), "%d", register_inputtanggal[playerid]);
+            PlayerTextDrawSetString(playerid, register_tanggal_index[playerid], string);
+        }
+        else if(playertextid == register_textdraw[playerid][9])
+        {
+            
+        }
+
         //Clothing
         if(playertextid == PlayerTextdraws[playerid][textdraw_clothes][2])
         {
@@ -17401,6 +18642,13 @@ Function:OfflinePI(playerid, name[255])
 /*==============================================================================
     Command List
 ==============================================================================*/
+CMD:cc(playerid, params[])
+{
+    for(new i; i < 30; i++){
+        SendClientMessage(playerid, -1, " ");
+    }
+    return 1;
+}
 CMD:checktruck(playerid, params[])
 {
     new nearest_vehicle, index;
