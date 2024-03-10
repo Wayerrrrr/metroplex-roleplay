@@ -335,6 +335,17 @@ PlayerHasWeapon(playerid, weaponid)
     }
     return 0;
 }
+
+ReturnWeaponSurplus(playerid, weaponid)
+{
+	new slot = g_aWeaponSlots[weaponid];
+
+	if(PlayerGuns[playerid][slot][weapon_surplus] != 0)
+		return 1;
+
+	return 0;
+}
+
 ReturnWeaponSerial(playerid, weaponid)
 {
 	new slot = g_aWeaponSlots[weaponid];

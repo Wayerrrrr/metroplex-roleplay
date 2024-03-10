@@ -47,7 +47,6 @@ Server Update list URP v2.9a Blackjack!
 #pragma dynamic 1_048_576
 
 #include <a_samp>                   //Credits to SA-MP
-
 //Uncomment this if you want to use high-level debug mode
 // #define DEBUG_MODE 
 
@@ -316,6 +315,7 @@ public OnGameModeInit()
 #include "modules/dynamic/fire/callback.pwn"
 #include "modules/dynamic/fire/cmd.pwn"
 
+#include "modules\dynamic\company.pwn"
 #include "modules\dynamic\vending.pwn"
 
 //===Deadbody===
@@ -4700,6 +4700,7 @@ Function:OnLoadWeapon(houseid)
         HouseData[houseid][houseWeapons][i]    = cache_get_field_int(i, "weaponid");
         HouseData[houseid][houseAmmo][i]       = cache_get_field_int(i, "ammo");
         HouseData[houseid][houseDurability][i] = cache_get_field_int(i, "durability");
+        HouseData[houseid][houseSurplus][i]    = cache_get_field_int(i, "surplus");
         HouseData[houseid][houseWeaponSlot][i] = cache_get_field_int(i, "slot");
         HouseData[houseid][houseSerial][i]     = cache_get_field_int(i, "serial");
     }
@@ -7969,6 +7970,7 @@ House_RemoveAllItems(houseid)
     for (new i = 0; i < 5; i ++) {
         HouseData[houseid][houseWeapons][i] = 0;
         HouseData[houseid][houseAmmo][i] = 0;
+        HouseData[houseid][houseSurplus][i] = 0;
         HouseData[houseid][houseDurability][i] = 0;
         HouseData[houseid][houseWeaponSlot][i] = -1;
         HouseData[houseid][houseSerial][i] = 0;
@@ -18642,6 +18644,7 @@ Function:OfflinePI(playerid, name[255])
 /*==============================================================================
     Command List
 ==============================================================================*/
+
 CMD:cc(playerid, params[])
 {
     for(new i; i < 30; i++){
@@ -34874,8 +34877,8 @@ Dialog:HouseWeapons(playerid, response, listitem, inputtext[])
                 new serial[64];
                 valstr(serial, HouseData[houseid][houseSerial][listitem]);
 
-                GivePlayerWeaponEx(playerid, HouseData[houseid][houseWeapons][listitem], HouseData[houseid][houseAmmo][listitem], HouseData[houseid][houseDurability][listitem], serial);
-                mysql_tquery(g_iHandle, sprintf("DELETE FROM `weapon_houses` WHERE `houseid` = '%d' AND `ammo`='%d' AND `weaponid`='%d' AND `durability`='%d' AND `slot` = '%d';", HouseData[houseid][houseID], HouseData[houseid][houseAmmo][listitem], HouseData[houseid][houseWeapons][listitem], HouseData[houseid][houseDurability][listitem], HouseData[houseid][houseWeaponSlot][listitem]));
+                GivePlayerWeaponEx(playerid, HouseData[houseid][houseWeapons][listitem], HouseData[houseid][houseAmmo][listitem], HouseData[houseid][houseDurability][listitem], serial, HouseData[houseid][houseSurplus][listitem]);
+                mysql_tquery(g_iHandle, sprintf("DELETE FROM `weapon_houses` WHERE `houseid` = '%d' AND `ammo`='%d' AND `weaponid`='%d' AND `durability`='%d' AND `surplus`='%d' AND `slot` = '%d';", HouseData[houseid][houseID], HouseData[houseid][houseAmmo][listitem], HouseData[houseid][houseWeapons][listitem], HouseData[houseid][houseDurability][listitem], HouseData[houseid][houseSurplus][listitem], HouseData[houseid][houseWeaponSlot][listitem]));
 
 
                 SendNearbyMessage(playerid, 15.0, X11_PLUM, "** %s has taken a \"%s\" from their weapon storage.", ReturnName(playerid, 0), ReturnWeaponName(HouseData[houseid][houseWeapons][listitem]));
@@ -34886,6 +34889,7 @@ Dialog:HouseWeapons(playerid, response, listitem, inputtext[])
                 HouseData[houseid][houseWeapons][listitem]      = 0;
                 HouseData[houseid][houseAmmo][listitem]         = 0;
                 HouseData[houseid][houseDurability][listitem]   = 0;
+                HouseData[houseid][houseSurplus][listitem]         = 0;
                 HouseData[houseid][houseWeaponSlot][listitem]   = -1;
                 HouseData[houseid][houseSerial][listitem]       = 0;
 
@@ -34897,7 +34901,8 @@ Dialog:HouseWeapons(playerid, response, listitem, inputtext[])
                     weaponid = GetWeapon(playerid),
                     ammo = ReturnWeaponAmmo(playerid, weaponid),
                     durability = ReturnWeaponDurability(playerid, weaponid),
-                    serialnumber = ReturnWeaponSerial(playerid, weaponid)
+                    serialnumber = ReturnWeaponSerial(playerid, weaponid),
+                    surplus = ReturnWeaponSurplus(playerid, weaponid)
                 ;
 
                 if(!House_IsOwner(playerid, houseid))
@@ -34911,11 +34916,12 @@ Dialog:HouseWeapons(playerid, response, listitem, inputtext[])
 
                 HouseData[houseid][houseWeapons][listitem] = weaponid;
                 HouseData[houseid][houseAmmo][listitem] = ammo;
+                HouseData[houseid][houseSurplus][listitem] = surplus;
                 HouseData[houseid][houseDurability][listitem] = durability;
                 HouseData[houseid][houseWeaponSlot][listitem] = listitem;
                 HouseData[houseid][houseSerial][listitem] = serialnumber;
 
-                mysql_tquery(g_iHandle, sprintf("INSERT INTO `weapon_houses`(`houseid`, `weaponid`, `ammo`, `durability`, `slot`, `serial`) VALUES ('%d','%d','%d','%d', '%d', '%d');", HouseData[houseid][houseID], weaponid, ammo, durability, listitem, serialnumber));
+                mysql_tquery(g_iHandle, sprintf("INSERT INTO `weapon_houses`(`houseid`, `weaponid`, `ammo`, `durability`, `slot`, `serial`, `surplus`) VALUES ('%d','%d','%d','%d', '%d', '%d', '%d');", HouseData[houseid][houseID], weaponid, ammo, durability, listitem, serialnumber, surplus));
 
                 ResetWeaponID(playerid, weaponid);
                 House_WeaponStorage(playerid, houseid);

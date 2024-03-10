@@ -529,10 +529,12 @@ Vehicle_FactionCreate(modelid, Float:x, Float:y, Float:z, Float:rotation, extrai
 		format(VehicleData[vehicleid][vehPlate], 32, plate);
 
 		VehicleData[vehicleid][vehModel] = modelid;
-		VehicleData[vehicleid][vehType] = VEHICLE_TYPE_NONE;
+		VehicleData[vehicleid][vehType] = VEHICLE_TYPE_FACTION;
 		VehicleData[vehicleid][vehState] = VEHICLE_STATE_SPAWNED;
 
 		VehicleData[vehicleid][vehExtraID] = extraid;
+		Vehicle_ExtraID(vehicleid, extraid);
+		
 		VehicleData[vehicleid][vehVirtual] = 0;
 		VehicleData[vehicleid][vehInterior] = 0;
 		VehicleData[vehicleid][vehInsurance] = 3;
