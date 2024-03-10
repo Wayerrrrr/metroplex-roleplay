@@ -1,14 +1,14 @@
-# Metroplex Roleplay (MP-RP)
+# U-RP
 .
-### Developed & Handled by 
-- zakwayy
-- AhmdRdho/McDonald
+### Developed by 
+- Revelt
+- Rsetiawan7
 
 ### Gamemode based 
 - SC-RP
 
-### Gamemode Version
-- MPRP v0.1.1b
+### Latest version 
+- U:RP v1.3.2d
 
 ### Plugin Version
 - crashdetect (`v4.20`) (https://github.com/Zeex/samp-plugin-crashdetect/releases/tag/v4.20)
@@ -21,4 +21,3 @@
 ### Include Version
 - Y_Ini
 - ZCMD
-
