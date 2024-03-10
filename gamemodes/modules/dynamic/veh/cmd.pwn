@@ -556,19 +556,19 @@ SSCANF:PlayerVehicle(string[])
 	return 0;
 }
 
-cmd:light(playerid, params[])
+CMD:light(playerid, params[])
 	return cmd_vehicle(playerid, "lights");
 
-cmd:window(playerid, params[])
+CMD:window(playerid, params[])
 	return cmd_vehicle(playerid, "window");
 
-cmd:trunk(playerid, params[])
+CMD:trunk(playerid, params[])
 	return cmd_vehicle(playerid, "trunk");
 
-cmd:hood(playerid, params[])
+CMD:hood(playerid, params[])
 	return cmd_vehicle(playerid, "hood");
 
-cmd:engine(playerid, params[])
+CMD:engine(playerid, params[])
 	return cmd_vehicle(playerid, "engine");
 
 CMD:v(playerid, params[])

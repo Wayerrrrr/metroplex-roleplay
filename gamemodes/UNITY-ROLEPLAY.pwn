@@ -25509,10 +25509,28 @@ CMD:destroyfaction(playerid, params[])
 
 CMD:createfactioncar(playerid, params[])
 {   
-    static
-        id,
-        vehicleid,
+    new factionid, plate[25], model[32], color1, color2, Float:x, Float:y, Float:z, Float:angle, engine;
 
+	if(sscanf(params, "ds[32]D(-1)D(-1)D(0)s[25]", factionid, model, color1, color2, engine, plate))
+		return SendSyntaxMessage(playerid, "/createfactioncar [faction id] [model id/name] [color1] [color2] [plate]");
+
+	if((model[0] = GetVehicleModelByName(model)) == 0)
+		return SendErrorMessage(playerid, "Model ID kendaraan tidak valid!");
+
+	if(!(-2 < color1 <= 255))
+		return SendErrorMessage(playerid, "Warna1 hanya dibatasi hingga 0 - 255");
+
+	if(!(-2 < color2 <= 255))
+		return SendErrorMessage(playerid, "Warna2 hanya dibatasi hingga 0 - 255");
+
+    if((factionid < 0 || factionid >= MAX_FACTIONS) || !FactionData[factionid][factionExists])
+        return SendErrorMessage(playerid, "You have specified an invalid faction ID.");
+
+    GetPlayerPos(playerid, x,y,z);
+    GetPlayerFacingAngle(playerid, angle);
+    Vehicle_FactionCreate(model[0], x,y,z, angle, factionid, color1, color2, true, plate, 1);
+
+    SendCustomMessage(playerid, "FACTIONCAR", "You've created "YELLOW"%s"WHITE" for faction id "YELLOW"%d", GetVehicleNameByModel(model[0]), factionid);
     return 1;
 }
 
@@ -30807,7 +30825,7 @@ public OnPlayerCommandPerformed(playerid, cmdtext[], success)
     }
     
     if(!success)
-        return SendClientMessageEx(playerid, -1, "{C0C0C0}ERROR: "WHITE"The command '%s%s' are not registered in the server. (/help).",cmdtext, (cmdTextLimit) ? ("...") : (""));
+        return SendClientMessageEx(playerid, -1, "{C0C0C0}ERROR: "WHITE"The specified command '%s%s' aren't valid, please check on '/help'.",cmdtext, (cmdTextLimit) ? ("...") : (""));
     
     return 1;
 }

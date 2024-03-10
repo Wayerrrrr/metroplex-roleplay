@@ -517,6 +517,72 @@ Vehicle_ResetVariable(vehicleid)
 	return 1;
 }
 
+Vehicle_FactionCreate(modelid, Float:x, Float:y, Float:z, Float:rotation, extraid, color1 = -1, color2 = -1, bool:database = true, plate[] = "NONE", siren = 1)
+{
+	static vehicleid;
+
+	if((vehicleid = Iter_Free(Vehicle)) != cellmin)
+	{
+//		Vehicle_ResetVariable(vehicleid);
+		Iter_Add(Vehicle, vehicleid);
+
+		format(VehicleData[vehicleid][vehPlate], 32, plate);
+
+		VehicleData[vehicleid][vehModel] = modelid;
+		VehicleData[vehicleid][vehType] = VEHICLE_TYPE_NONE;
+		VehicleData[vehicleid][vehState] = VEHICLE_STATE_SPAWNED;
+
+		VehicleData[vehicleid][vehExtraID] = extraid;
+		VehicleData[vehicleid][vehVirtual] = 0;
+		VehicleData[vehicleid][vehInterior] = 0;
+		VehicleData[vehicleid][vehInsurance] = 3;
+
+		VehicleData[vehicleid][vehFuel] = 100.0;
+		VehicleData[vehicleid][vehHealth] = 1000.0;
+
+		VehicleData[vehicleid][vehPaintjob] = 3;
+		VehicleData[vehicleid][vehColor1] = ((color1 == -1) ? random(255) : color1);
+		VehicleData[vehicleid][vehColor2] = ((color1 == -1) ? random(255) : color2);
+
+		VehicleData[vehicleid][vehPosX] = x;
+		VehicleData[vehicleid][vehPosY] = y;
+		VehicleData[vehicleid][vehPosZ] = z;
+		VehicleData[vehicleid][vehPosRZ] = rotation;
+		VehicleData[vehicleid][vehEngineUpgrade] = 0;
+		VehicleData[vehicleid][vehTurbo] = 0;
+		VehicleData[vehicleid][vehBodyUpgrade] = 0;
+		VehicleData[vehicleid][vehGasUpgrade] = 0;
+		VehicleData[vehicleid][vehBodyRepair] = 0;
+		VehicleData[vehicleid][vehNeonColor] = 0;
+		VehicleData[vehicleid][vehTogNeon] = 0;
+		VehicleData[vehicleid][vehComponent] = 0;
+		VehicleData[vehicleid][vehWoods] = 0;
+		VehicleData[vehicleid][vehParking] = 0;
+		VehicleData[vehicleid][vehHouseParking] = -1;
+		
+		VehicleData[vehicleid][vehHandBrake] = 0;
+		VehicleData[vehicleid][vehLockTire] = 0;
+
+
+		VehicleData[vehicleid][accumulatedMileage]  = 0.0;
+		VehicleData[vehicleid][currentMileage]  = 0.0;
+		VehicleData[vehicleid][durabilityMileage]  = floatround(SAFE_MILEAGE);
+
+		VehicleData[vehicleid][vehVehicleID] = CreateVehicle(modelid, x, y, z, rotation, color1, color2, -1, siren);
+		//DISABLE RV
+		if(modelid == 508)
+		{
+			VehicleData[vehicleid][vehInteriorVW] = VehicleData[vehicleid][vehVehicleID]+1000000;
+		}
+		SetVehicleNumberPlate(VehicleData[vehicleid][vehVehicleID], VehicleData[vehicleid][vehPlate]);
+
+
+		if(database) mysql_tquery(g_iHandle, sprintf("INSERT INTO `server_vehicles` (`model`) VALUES ('%d');", modelid), "VehicleCreated", "d", vehicleid);
+		return vehicleid;
+	}
+	return RETURN_INVALID_VEHICLE_ID;
+}
+
 Vehicle_Create(modelid, Float:x, Float:y, Float:z, Float:rotation, color1 = -1, color2 = -1, bool:database = true, plate[] = "NONE", siren = 0)
 {
 	static vehicleid;
