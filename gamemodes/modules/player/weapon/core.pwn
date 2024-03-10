@@ -263,7 +263,7 @@ GivePlayerWeaponEx(playerid, weaponid, ammo = DEFAULT_AMMO, durability = WEAPON_
 
 	GivePlayerWeapon(playerid, weaponid, 999999);
 
-	mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d, created = %d surplus = %d", GetPlayerSQLID(playerid), slot, weaponid, ammo, durability, gettime(), SQL_ReturnEscaped(serial), ammo, durability, gettime(), surplus);
+	mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s', '%d') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d, created = %d", GetPlayerSQLID(playerid), slot, weaponid, surplus, ammo, durability, gettime(), SQL_ReturnEscaped(serial), ammo, durability, gettime());
 	mysql_tquery(g_iHandle, query);
 	return 1;
 }
@@ -276,7 +276,7 @@ SavePlayerWeapon(playerid)
 			continue;
 		
 		new query[255];
-		mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d surplus = %d", GetPlayerSQLID(playerid), i, PlayerGuns[playerid][i][weapon_id], PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability], gettime(), SQL_ReturnEscaped(PlayerGuns[playerid][i][weapon_serial]), PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability], PlayerGuns[playerid][i][weapon_surplus]);
+		mysql_format(g_iHandle, query, sizeof(query), "INSERT INTO weapon_players VALUES ('%d', '%d', '%d', '%d', '%d', '%d', '%s', '%d') ON DUPLICATE KEY UPDATE ammo = %d, durability = %d", GetPlayerSQLID(playerid), i, PlayerGuns[playerid][i][weapon_id], PlayerGuns[playerid][i][weapon_surplus], PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability], gettime(), SQL_ReturnEscaped(PlayerGuns[playerid][i][weapon_serial]), PlayerGuns[playerid][i][weapon_ammo], PlayerGuns[playerid][i][weapon_durability]);
 		mysql_tquery(g_iHandle, query);
 	}
 	return 1;

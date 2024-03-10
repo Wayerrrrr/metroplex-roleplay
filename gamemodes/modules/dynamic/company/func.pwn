@@ -6,6 +6,16 @@ Company_IsExists(id)
     return 0;
 }
 
+Company_Menu(playerid)
+{
+    new id = PlayerData[playerid][pInCompany];
+    if(Company_IsExists(id))
+    {
+        Dialog_Show(playerid, CompanyMenu, DIALOG_STYLE_LIST, "Company Menu", "Information\nMembers\nAdd Member\n"RED"Kick Member", "Select", "Close");
+    }
+    return 1;
+}
+
 Company_List(playerid)
 {
     new count = 0, string[256];

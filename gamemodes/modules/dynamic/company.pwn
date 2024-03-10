@@ -2,3 +2,4 @@
 #include "company/func.pwn"
 #include "company/callback.pwn"
 #include "company/cmd.pwn"
+#include "company/dialog.pwn"

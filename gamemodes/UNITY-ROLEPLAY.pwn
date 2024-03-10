@@ -11154,6 +11154,10 @@ ResetStatistics(playerid)
     }
 
     Damage_Reset(playerid, 1);
+
+    PlayerData[playerid][pInCompany] = -1;
+    PlayerData[playerid][pOfferedBy] = -1;
+    PlayerData[playerid][pOfferCompany] = -1;
     PlayerData[playerid][pID] = -1;
     PlayerData[playerid][pGender] = 1;
     PlayerData[playerid][pSkin] = 98;

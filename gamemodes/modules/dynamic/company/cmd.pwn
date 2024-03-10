@@ -29,7 +29,14 @@ CMD:companymenu(playerid, params[])
             if(sscanf(nextParams, "s[128]s[MAX_PLAYER_NAME]", name, leader))
                 return SendSyntaxMessage(playerid, "/companymenu [create] [name] [leader]");
 
-            if((index = Company_Create(name, leader)) != -1) SendServerMessage(playerid, "Sukses membuat Company "YELLOW"id: %d"WHITE" dengan nama "BLUE"%s"WHITE".", index, name);
+            if((index = Company_Create(name, leader)) != -1)
+            {
+                SendServerMessage(playerid, "Sukses membuat Company "YELLOW"id: %d"WHITE" dengan nama "BLUE"%s"WHITE".", index, name);
+                foreach(new i : Player) if(!strcmp(CompanyData[index][companyLeader], CharacterList[i][PlayerData[i][pCharacter]], true))
+                {
+                    PlayerData[i][pInCompany] = index;
+                }
+            }
 			else SendErrorMessage(playerid, "Jumlah Company sudah mencapai batas limit ("#MAX_DYNAMIC_COMPANY" companies)");
         }
         case 2:
@@ -73,5 +80,29 @@ CMD:companymenu(playerid, params[])
 CMD:companies(playerid, params[])
 {
     Company_List(playerid);
+    return 1;
+}
+
+CMD:mycompany(playerid, params[])
+{
+    foreach(new id : ServerCompany) if(!strcmp(CompanyData[id][companyLeader], CharacterList[playerid][PlayerData[playerid][pCharacter]], true))
+    {
+        Company_Menu(playerid);
+    }
+    else return SendErrorMessage(playerid, "You aren't the leader of any company.");
+    return 1;
+}
+
+CMD:acceptcompany(playerid, params[])
+{
+    if(PlayerData[playerid][pOfferCompany] == -1)
+        return SendErrorMessage(playerid, "You aren't offered to join any company.");
+
+    SendCustomMessage(playerid, "COMPANY", "You've accepted the offer to join "YELLOW"%s"WHITE" company. Now, you're the member of their company.", ReturnName(PlayerData[playerid][pOfferedBy]));
+    SendCustomMessage(PlayerData[playerid][pOfferedBy], "COMPANY", ""YELLOW"%s"WHITE" has accept the offer to join your company.");
+
+    PlayerData[playerid][pInCompany] = PlayerData[playerid][pOfferCompany];
+    PlayerData[playerid][pOfferCompany] = -1;
+    PlayerData[playerid][pOfferedBy] = INVALID_PLAYER_ID;
     return 1;
 }
