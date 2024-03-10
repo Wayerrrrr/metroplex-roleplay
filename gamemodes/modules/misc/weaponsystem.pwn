@@ -158,7 +158,7 @@ ReloadAmmo(playerid)
 			SelectAmmo[playerid] = i;
 			ammoData[playerid][SelectAmmo[playerid]][ammoUsing] = true; 
 
-			PlayReloadAnimation(playerid, weaponData[playerid][SelectWeapon[playerid]][weaponModel]);
+			//PlayReloadAnimation(playerid, weaponData[playerid][SelectWeapon[playerid]][weaponModel]);
 			GivePlayerWeapon(playerid, weaponData[playerid][SelectWeapon[playerid]][weaponModel], 99999);
 
 			UpdateAmmo(playerid, sprintf("%d", ammoData[playerid][SelectAmmo[playerid]][ammoAmount]));

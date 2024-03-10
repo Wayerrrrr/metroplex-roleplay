@@ -556,6 +556,21 @@ SSCANF:PlayerVehicle(string[])
 	return 0;
 }
 
+cmd:light(playerid, params[])
+	return cmd_vehicle(playerid, "lights");
+
+cmd:window(playerid, params[])
+	return cmd_vehicle(playerid, "window");
+
+cmd:trunk(playerid, params[])
+	return cmd_vehicle(playerid, "trunk");
+
+cmd:hood(playerid, params[])
+	return cmd_vehicle(playerid, "hood");
+
+cmd:engine(playerid, params[])
+	return cmd_vehicle(playerid, "engine");
+
 CMD:v(playerid, params[])
 	return cmd_vehicle(playerid, params);
 
