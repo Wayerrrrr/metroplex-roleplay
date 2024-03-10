@@ -77,6 +77,7 @@ public OnLoadPlayerWeapons(playerid)
 		cache_get_field_content(i, "serial", PlayerGuns[playerid][slot][weapon_serial], 64);
 		
 	}
+	printf("[Player-Weapons]: Loaded player weapons for %s", ReturnName(playerid, 1));
 
 	if(!IsPlayerDuty(playerid))
 	 	RefreshWeapon(playerid); 
