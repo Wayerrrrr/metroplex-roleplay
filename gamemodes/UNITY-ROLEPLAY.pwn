@@ -27647,7 +27647,7 @@ CMD:gps(playerid, params[])
     if(PlayerData[playerid][pInjured] || PlayerData[playerid][pLoading] > 0 || PlayerData[playerid][pUnloading] != -1 || PlayerData[playerid][pDeliverShipment] > 0)
         return SendErrorMessage(playerid, "You can't use this command at the moment.");
 
-    Dialog_Show(playerid, MainGPS, DIALOG_STYLE_LIST, "GPS System", "Custom Locations\nFind House\nFind Business\nFind Entrance\nFind Job\nFind Sidejob\nFind Tree\nFind Dealership\nFind Workshop\nFind Garage\nOther\nFind Cargo", "Select", "Cancel");
+    Dialog_Show(playerid, MainGPS, DIALOG_STYLE_LIST, "GPS System", "Custom Locations\nFind House\nFind Business\nFind Entrance\nFind Job\nFind Sidejob\nFind Tree\nFind Dealership\nFind Workshop\nOther\nFind Cargo", "Select", "Cancel");
     return 1;
 }
 
@@ -32104,7 +32104,7 @@ Dialog:MainGPS(playerid, response, listitem, inputtext[])
     {
         switch (listitem)
         {
-            case 0:
+            case 1:
             {
                 static
                     string[MAX_GPS_LOCATIONS * 32];
@@ -32116,7 +32116,7 @@ Dialog:MainGPS(playerid, response, listitem, inputtext[])
                 }
                 Dialog_Show(playerid, CustomLocations, DIALOG_STYLE_LIST, "Custom Locations", string, "Select", "Back");
             }
-            case 1:
+            case 2:
             {
                 new string[128], count;
                 strcat(string,"House ID\tAddress\tLocation\n");
@@ -32128,13 +32128,13 @@ Dialog:MainGPS(playerid, response, listitem, inputtext[])
                 if(!count) return SendErrorMessage(playerid, "You don't have house.");
                 Dialog_Show(playerid, FindHouse, DIALOG_STYLE_TABLIST_HEADERS, "Find House", string, "Find", "Cancel");
             }
-            case 2: Dialog_Show(playerid, FindBusiness, DIALOG_STYLE_LIST, "Find Business", "Retail Store\nWeapon Store\nClothing Store\nFast Food\nDealership\nGas Station\nFurniture Store\nElectronic Store\nBar & Lounge", "Submit", "Cancel");
-            case 3: Dialog_Show(playerid, FindEntrance, DIALOG_STYLE_LIST, "Find Entrance", "Nearest DMV\nNearest Bank\nNearest Warehouse\nNearest City Hall", "Select", "Back");
-            case 4: Dialog_Show(playerid, FindJob, DIALOG_STYLE_LIST, "Find Job", "Trucker\nMechanic\nTaxi Driver\nCargo Unloader\nMiner\nFood Vendor\nPackage Sorter\nArms Dealer\nLumberjack\nHauler\nFarmer", "Select", "Cancel");
-            case 5: Dialog_Show(playerid, FindSidejob, DIALOG_STYLE_LIST, "Find Sidejob", "Sweeper\nBus\nButcher\nMoney Transporter\nBoxville\nTrashmaster", "Select", "Cancel");
-            case 6: Show_Lumber(playerid);
-            case 7: Dealership_GPS(playerid);
-            case 8:
+            case 3: Dialog_Show(playerid, FindBusiness, DIALOG_STYLE_LIST, "Find Business", "Retail Store\nWeapon Store\nClothing Store\nFast Food\nDealership\nGas Station\nFurniture Store\nElectronic Store\nBar & Lounge", "Submit", "Cancel");
+            case 4: Dialog_Show(playerid, FindEntrance, DIALOG_STYLE_LIST, "Find Entrance", "Nearest DMV\nNearest Bank\nNearest Warehouse\nNearest City Hall", "Select", "Back");
+            case 5: Dialog_Show(playerid, FindJob, DIALOG_STYLE_LIST, "Find Job", "Trucker\nMechanic\nTaxi Driver\nCargo Unloader\nMiner\nFood Vendor\nPackage Sorter\nArms Dealer\nLumberjack\nHauler\nFarmer", "Select", "Cancel");
+            case 6: Dialog_Show(playerid, FindSidejob, DIALOG_STYLE_LIST, "Find Sidejob", "Sweeper\nBus\nButcher\nMoney Transporter\nBoxville\nTrashmaster", "Select", "Cancel");
+            case 7: Show_Lumber(playerid);
+            case 8: Dealership_GPS(playerid);
+            case 9:
             {
                 new string[255];
                 format(string, sizeof(string), "#\tName\n");
@@ -32143,8 +32143,8 @@ Dialog:MainGPS(playerid, response, listitem, inputtext[])
                 }
                 Dialog_Show(playerid, ListWorkshop, DIALOG_STYLE_TABLIST_HEADERS, "GPS Workshop", string, "Select", "Close");
             }
-            case 9: Dialog_Show(playerid, OtherLocation, DIALOG_STYLE_LIST, "Other Location", "Component Warehouse\nWheels & Hydraulics Shop\nFish Shop\nModshop\nMechanic Center\nInsurance Center\nDMV\nRodeo Bank\nAdvertisement Agency\nPublic Parking Downtown\nPublic Parking Market\nFarm Warehouse", "Select", "Close");
-            case 10: Dialog_Show(playerid, FindCargo, DIALOG_STYLE_LIST, "Find Cargo (Trucker Only)", "Retail Cargo\nClothes Cargo\nFuel Cargo\nFood Cargo\nFurniture Cargo\nElectronics Cargo\nAmmunation Cargo\nBar Cargo", "Select", "Close");
+            case 10: Dialog_Show(playerid, OtherLocation, DIALOG_STYLE_LIST, "Other Location", "Component Warehouse\nWheels & Hydraulics Shop\nFish Shop\nModshop\nMechanic Center\nInsurance Center\nDMV\nRodeo Bank\nAdvertisement Agency\nPublic Parking Downtown\nPublic Parking Market\nFarm Warehouse", "Select", "Close");
+            case 11: Dialog_Show(playerid, FindCargo, DIALOG_STYLE_LIST, "Find Cargo (Trucker Only)", "Retail Cargo\nClothes Cargo\nFuel Cargo\nFood Cargo\nFurniture Cargo\nElectronics Cargo\nAmmunation Cargo\nBar Cargo", "Select", "Close");
         }
     }
     return 1;
