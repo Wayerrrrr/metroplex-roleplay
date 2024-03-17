@@ -6296,7 +6296,7 @@ Entrance_Refresh(entranceid)
         if(IsValidDynamicCP(EntranceData[entranceid][entranceCheckpoint]))
             DestroyDynamicCP(EntranceData[entranceid][entranceCheckpoint]);
 
-        format(string,sizeof(string),""WHITE"[%s, %d"WHITE"]\n"WHITE"Press ["COL_RED"~k~~GROUP_CONTROL_BWD~"WHITE"] to enter", EntranceData[entranceid][entranceName], entranceid);
+        format(string,sizeof(string),""YELLOW"[EID:%d]\n{00FFFF}%s"WHITE"\nPress "COL_RED"~K~~GROUP_CONTROL_BWD~"WHITE" to enter", entranceid, EntranceData[entranceid][entranceName]);
 
         EntranceData[entranceid][entranceText3D] = CreateDynamic3DTextLabel(string, X11_YELLOW_2, EntranceData[entranceid][entrancePos][0], EntranceData[entranceid][entrancePos][1], EntranceData[entranceid][entrancePos][2]+0.7, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, EntranceData[entranceid][entranceExteriorVW], EntranceData[entranceid][entranceExterior]);
         EntranceData[entranceid][entrancePickup] = CreateDynamicPickup(19130, 23, EntranceData[entranceid][entrancePos][0], EntranceData[entranceid][entrancePos][1], EntranceData[entranceid][entrancePos][2], EntranceData[entranceid][entranceExteriorVW], EntranceData[entranceid][entranceExterior], -1, 10);
@@ -6304,7 +6304,8 @@ Entrance_Refresh(entranceid)
 
         if(EntranceData[entranceid][entranceInt][0] != 0.0 && EntranceData[entranceid][entranceInt][1] != 0.0 && EntranceData[entranceid][entranceInt][2] != 0.0)
         {
-            format(string,sizeof(string),""WHITE"[%s, %d"WHITE"]\n"WHITE"Press ["COL_RED"~k~~GROUP_CONTROL_BWD~"WHITE"] to exit", EntranceData[entranceid][entranceName], entranceid);
+            //format(string,sizeof(string),""WHITE"[%s, %d"WHITE"]\n"WHITE"Press ["COL_RED"~k~~GROUP_CONTROL_BWD~"WHITE"] to exit", EntranceData[entranceid][entranceName], entranceid);
+            format(string,sizeof(string),""YELLOW"[EID:%d]\n{00FFFF}%s"WHITE"\nPress "COL_RED"~K~~GROUP_CONTROL_BWD~"WHITE" to exit", entranceid, EntranceData[entranceid][entranceName]);
 
             EntranceData[entranceid][entranceText3DInt] = CreateDynamic3DTextLabel(string, X11_YELLOW_2, EntranceData[entranceid][entranceInt][0], EntranceData[entranceid][entranceInt][1], EntranceData[entranceid][entranceInt][2]+0.7, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, EntranceData[entranceid][entranceWorld], EntranceData[entranceid][entranceInterior]);
             EntranceData[entranceid][entrancePickupInt] = CreateDynamicPickup(19130, 23, EntranceData[entranceid][entranceInt][0], EntranceData[entranceid][entranceInt][1], EntranceData[entranceid][entranceInt][2], EntranceData[entranceid][entranceWorld], EntranceData[entranceid][entranceInterior], -1, 7);
@@ -6880,8 +6881,8 @@ Business_Refresh(bizid)
         if(BusinessData[bizid][bizPointPos][0] != 0.0 && BusinessData[bizid][bizPointPos][1] != 0.0 && BusinessData[bizid][bizPointPos][2] != 0.0)
         {
             format(string, sizeof(string), TURQUOISE_1"[id: %d]"COL_GREEN"\nBusiness Buy Point\n"WHITE"Use '/buy' to buy", bizid);
-            BusinessData[bizid][bizPointPickup] = CreateDynamicPickup(1274, 23, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]);
-            BusinessData[bizid][bizPointText3D] = CreateDynamic3DTextLabel(string, -1, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]+0.5, 3.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, BusinessData[bizid][bizID] + 6000, BusinessData[bizid][bizInterior], -1); //zakwayy tandai
+            BusinessData[bizid][bizPointPickup] = CreateDynamicPickup(1274, 23, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2], INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, BusinessData[bizid][bizID] + 6000, BusinessData[bizid][bizInterior], -1);
+            BusinessData[bizid][bizPointText3D] = CreateDynamic3DTextLabel(string, -1, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]+0.5, 3.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, BusinessData[bizid][bizID] + 6000, BusinessData[bizid][bizInterior], -1); 
         }
     }
     return 1;
@@ -10896,16 +10897,15 @@ CreateTextDraws(playerid)
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_spectate][1], 0);
 
     //Tickrate and server map uptodate
-    PlayerTextdraws[playerid][textdraw_map] = CreatePlayerTextDraw(playerid, 84.000190, 427.600067, "Loading...");
-    PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_map], 0.194500, 1.070626);
-    PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_map], 2);
-    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_map], -1);
-    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_map], 0);
-    PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_map], 1);
-    PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_map], 255);
-    PlayerTextDrawFont(playerid, PlayerTextdraws[playerid][textdraw_map], 1);
-    PlayerTextDrawSetProportional(playerid, PlayerTextdraws[playerid][textdraw_map], 1);
-    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_map], 0);
+    PlayerTextdraws[playerid][textdraw_map] = CreatePlayerTextDraw(playerid, 3.000, 328.000, "Loading...");
+    PlayerTextDrawLetterSize(playerid,  PlayerTextdraws[playerid][textdraw_map], 0.280, 1.299);
+    PlayerTextDrawAlignment(playerid,  PlayerTextdraws[playerid][textdraw_map], 1);
+    PlayerTextDrawColor(playerid,  PlayerTextdraws[playerid][textdraw_map], -1);
+    PlayerTextDrawSetShadow(playerid,  PlayerTextdraws[playerid][textdraw_map], 1);
+    PlayerTextDrawSetOutline(playerid,  PlayerTextdraws[playerid][textdraw_map], 1);
+    PlayerTextDrawBackgroundColor(playerid,  PlayerTextdraws[playerid][textdraw_map], 150);
+    PlayerTextDrawFont(playerid,  PlayerTextdraws[playerid][textdraw_map], 1);
+    PlayerTextDrawSetProportional(playerid,  PlayerTextdraws[playerid][textdraw_map], 1);
 
     //Ammo Update
     PlayerTextdraws[playerid][textdraw_ammo] = CreatePlayerTextDraw(playerid, 520.633239, 62.733345, "_");
@@ -10920,27 +10920,25 @@ CreateTextDraws(playerid)
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_ammo], 0);
 
     //Textdraw Time GUI
-    PlayerTextdraws[playerid][textdraw_timegui][0] = CreatePlayerTextDraw(playerid, 546.647949, 22.125162, "00:00");
-    PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 0.324000, 1.430000);
+    PlayerTextdraws[playerid][textdraw_timegui][0] = CreatePlayerTextDraw(playerid, 578.000, 19.000, "00:00:00s");
+    PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 0.280, 1.299);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 1);
     PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], -1);
-    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 0);
+    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 1);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 1);
-    PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 255);
+    PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 150);
     PlayerTextDrawFont(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 1);
     PlayerTextDrawSetProportional(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 1);
-    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_timegui][0], 0);
 
-    PlayerTextdraws[playerid][textdraw_timegui][1] = CreatePlayerTextDraw(playerid, 546.847900, 35.024932, "00/00/0000");
-    PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 0.195001, 1.030000);
+    PlayerTextdraws[playerid][textdraw_timegui][1] = CreatePlayerTextDraw(playerid, 4.000, 431.000, "Sat, 20 May 2024");
+    PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 0.280, 1.299);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 1);
     PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], -1);
-    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 0);
+    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 1);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 1);
-    PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 255);
+    PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 150);
     PlayerTextDrawFont(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 1);
     PlayerTextDrawSetProportional(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 1);
-    PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_timegui][1], 0);
 
     //Prison time
     PlayerTextdraws[playerid][textdraw_prison] = CreatePlayerTextDraw(playerid, 33.000000, 320.000000, "~g~Prison Time:~w~ 00:00:00");
