@@ -282,3 +282,12 @@ public RestoreArmour(playerid, Float:armour)
     if(IsPlayerConnected(playerid))
         SetPlayerArmour(playerid, armour);
 }
+
+ptask Check_VehicleSpeed[1000](playerid)
+{
+    new vehicleid = GetPlayerVehicleID(playerid);
+    new model = GetVehicleModel(vehicleid);
+    if(GetVehicleSpeed(vehicleid) > Model_TopSpeed(model)){
+        SendAdminMessage(X11_LIGHTSKYBLUE1, "Anticheat: %s possible speed hack (vehicle speed: %dkmh max vehicle speed: %dkmh)", ReturnName(playerid), GetVehicleSpeed(vehicleid), Model_TopSpeed(model));
+    }
+}
