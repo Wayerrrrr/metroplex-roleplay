@@ -4880,12 +4880,12 @@ House_Refresh(houseid)
 
         if(!HouseData[houseid][houseOwner])
         {
-            format(string, sizeof(string), "[#%d | ID: %d]\n"COL_GREEN"This house for sell\n"WHITE"Address: "YELLOW"%s\n"WHITE"Parking Slot: "YELLOW"%d\n"WHITE"Price: "YELLOW"%s\n"WHITE"Type /buy to purchase", HouseData[houseid][houseID], houseid, GetLocation(HouseData[houseid][housePos][0], HouseData[houseid][housePos][1], HouseData[houseid][housePos][2]), HouseData[houseid][houseParkingSlot], FormatNumber(after_inflation_price));
+            format(string, sizeof(string), "[#%d | HID: %d]\n"COL_GREEN"This house for sell\n"WHITE"Address: "YELLOW"%s\n"WHITE"Parking Slot: "YELLOW"%d\n"WHITE"Price: "YELLOW"%s\n"WHITE"Type /buy to purchase", HouseData[houseid][houseID], houseid, GetLocation(HouseData[houseid][housePos][0], HouseData[houseid][housePos][1], HouseData[houseid][housePos][2]), HouseData[houseid][houseParkingSlot], FormatNumber(after_inflation_price));
         }
         else
         {
-            if(HouseData[houseid][houseSeal]) format(string, sizeof(string), "[#%d | ID: %d]\n"WHITE"Location "YELLOW"%s\n"WHITE"Parking Slot : %d\n"WHITE"Owned by %s\n"WHITE"This house is sealed by "COL_RED"authority\n"WHITE"Press '"COL_RED"~k~~GROUP_CONTROL_BWD~"WHITE"' to enter", HouseData[houseid][houseID], houseid, GetLocation(HouseData[houseid][housePos][0], HouseData[houseid][housePos][1], HouseData[houseid][housePos][2]), HouseData[houseid][houseParkingSlot], HouseData[houseid][houseOwnerName]);
-            else format(string, sizeof(string), "[#%d | ID: %d]\n"WHITE"Location "YELLOW"%s\n"WHITE"Parking Slot : %d\n"WHITE"Owned by %s\n"WHITE"Press '"COL_RED"~k~~GROUP_CONTROL_BWD~"WHITE"' to enter", HouseData[houseid][houseID], houseid, GetLocation(HouseData[houseid][housePos][0], HouseData[houseid][housePos][1], HouseData[houseid][housePos][2]), HouseData[houseid][houseParkingSlot], HouseData[houseid][houseOwnerName]);
+            if(HouseData[houseid][houseSeal]) format(string, sizeof(string), "[HID: %d]\n"WHITE"Owner: "YELLOW"%s\n"COL_RED"This house is sealed by the authority", houseid, HouseData[houseid][houseOwnerName]);
+            else format(string, sizeof(string), "[HID: %d]\n"WHITE"Owner: "YELLOW"%s\n"GREY"%s", houseid, HouseData[houseid][houseOwnerName], GetLocation(HouseData[houseid][housePos][0], HouseData[houseid][housePos][1], HouseData[houseid][housePos][2]));
         }
 
         if(IsValidDynamic3DTextLabel(HouseData[houseid][houseText3D]))
