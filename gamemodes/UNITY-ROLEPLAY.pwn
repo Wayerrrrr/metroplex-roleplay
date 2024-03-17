@@ -6858,7 +6858,7 @@ Business_Refresh(bizid)
         ;
 
         if(!BusinessData[bizid][bizOwner]) {
-            format(string, sizeof(string), "This business owned by: "YELLOW"Goverment\n"WHITE"Business type: "YELLOW"%s\nBusiness ID:"WHITE"%d\nBusiness price: "YELLOW"%s"WHITE"\nType /buy to purchase this business", Business_Type(bizid), bizid, FormatNumber(after_inflation_price));
+            format(string, sizeof(string), TURQUOISE_1"[id: %d]\n"COL_GREEN"This business owned by: Goverment\n"WHITE"Type: "YELLOW"%s\nprice: "YELLOW"%s"WHITE"\nType /buy to purchase this business", bizid, Business_Type(bizid), FormatNumber(after_inflation_price));
         }
         else
         {
