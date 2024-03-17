@@ -6881,7 +6881,7 @@ Business_Refresh(bizid)
         {
             format(string, sizeof(string), TURQUOISE_1"[id: %d]"COL_GREEN"\nBusiness Buy Point\n"WHITE"Use '/buy' to buy", bizid);
             BusinessData[bizid][bizPointPickup] = CreateDynamicPickup(1274, 23, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]);
-            BusinessData[bizid][bizPointText3D] = CreateDynamic3DTextLabel(string, -1, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]+0.5, 3.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
+            BusinessData[bizid][bizPointText3D] = CreateDynamic3DTextLabel(string, -1, BusinessData[bizid][bizPointPos][0], BusinessData[bizid][bizPointPos][1], BusinessData[bizid][bizPointPos][2]+0.5, 3.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, BusinessData[bizid][bizID] + 6000, BusinessData[bizid][bizInterior], -1); //zakwayy tandai
         }
     }
     return 1;

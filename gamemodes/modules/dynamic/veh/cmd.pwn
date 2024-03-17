@@ -1003,7 +1003,7 @@ CMD:vehicle(playerid, params[])
 
 			if(cache_num_rows())
 			{
-				strcat(output, sprintf("Model\tState\tInsurance\n"));
+				strcat(output, sprintf("Vehicle Model\tStatus\tInsurance\n"));
 				for(new i = 0; i != cache_num_rows(); i++)
 				{
 					new model = cache_get_field_int(i, "model"),
