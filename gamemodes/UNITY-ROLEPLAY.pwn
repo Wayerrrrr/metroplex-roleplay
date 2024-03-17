@@ -4186,6 +4186,10 @@ Function:House_Load()
         HouseData[i][housePos][1] = cache_get_field_float(i, "housePosY");
         HouseData[i][housePos][2] = cache_get_field_float(i, "housePosZ");
         HouseData[i][housePos][3] = cache_get_field_float(i, "housePosA");
+        HouseData[i][houseParkPos][0] = cache_get_field_float(i, "houseParkPosX");
+        HouseData[i][houseParkPos][1] = cache_get_field_float(i, "houseParkPosY");
+        HouseData[i][houseParkPos][2] = cache_get_field_float(i, "houseParkPosZ");
+        HouseData[i][houseParkPos][3] = cache_get_field_float(i, "houseParkPosA");
         HouseData[i][houseInt][0] = cache_get_field_float(i, "houseIntX");
         HouseData[i][houseInt][1] = cache_get_field_float(i, "houseIntY");
         HouseData[i][houseInt][2] = cache_get_field_float(i, "houseIntZ");
@@ -4770,16 +4774,15 @@ House_Save(houseid)
         HouseData[houseid][houseExterior],
         HouseData[houseid][houseExteriorVW]
     );
-    format(query, sizeof(query), "%s, `houseParkingSlot` = '%d', `houseParkingSlotUsed` = '%d', `houseSeal` = '%d'",
+    format(query, sizeof(query), "%s, `houseParkingSlot` = '%d', `houseParkingSlotUsed` = '%d', `houseSeal` = '%d', `houseParkPosX` = '%.4f', `houseParkPosY` = '%.4f', `houseParkPosZ` = '%.4f', `houseParkPosA` = '%.4f'",
         query,
         HouseData[houseid][houseParkingSlot],
         HouseData[houseid][houseParkingSlotUsed],
-        HouseData[houseid][houseSeal]
-        //, `houseParkingPosX` = '%.4f', `houseParkingPosY` = '%.4f', `houseParkingPosZ` = '%.4f', `houseParkingPosRZ` = '%.4f'
-        // HouseData[houseid][houseParkingPos][0],
-        // HouseData[houseid][houseParkingPos][1],
-        // HouseData[houseid][houseParkingPos][2],
-        // HouseData[houseid][houseParkingPos][3]
+        HouseData[houseid][houseSeal],
+        HouseData[houseid][houseParkPos][0],
+        HouseData[houseid][houseParkPos][1],
+        HouseData[houseid][houseParkPos][2],
+        HouseData[houseid][houseParkPos][3]
     );
     format(query, sizeof(query), "%s, `houseLocked` = '%d', `houseMoney` = '%d', `houseOwnerName` = '%s', `houseLastVisited` = '%d' WHERE `houseID` = '%d'",
         query,
@@ -4843,6 +4846,15 @@ Crate_Nearest(playerid, Float:radius = 2.5)
     return -1;
 }
 
+House_ParkNearest(playerid)
+{
+    for (new i = 0; i != MAX_HOUSES; i ++) if(HouseData[i][houseExists] && IsPlayerInRangeOfPoint(playerid, 3.5, HouseData[i][houseParkPos][0], HouseData[i][houseParkPos][1], HouseData[i][houseParkPos][2]))
+    {
+        if(GetPlayerInterior(playerid) == HouseData[i][houseExterior] && GetPlayerVirtualWorld(playerid) == HouseData[i][houseExteriorVW])
+            return i;
+    }
+    return -1;
+}
 
 House_Nearest(playerid)
 {
@@ -4871,6 +4883,9 @@ House_Refresh(houseid)
             Float:x = HouseData[houseid][housePos][0],
             Float:y = HouseData[houseid][housePos][1],
             Float:z = HouseData[houseid][housePos][2],
+            Float:parkx = HouseData[houseid][houseParkPos][0],
+            Float:parky = HouseData[houseid][houseParkPos][1],
+            Float:parkz = HouseData[houseid][houseParkPos][2],
             int = HouseData[houseid][houseExterior],
             vw  = HouseData[houseid][houseExteriorVW],
             price = HouseData[houseid][housePrice],
@@ -4901,14 +4916,32 @@ House_Refresh(houseid)
         }
         else
         {
-            HouseData[houseid][houseText3D] = CreateDynamic3DTextLabel(string, X11_TURQUOISE_1, x, y, z+0.5, 15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, vw, int);
+            HouseData[houseid][houseText3D] = CreateDynamic3DTextLabel(string, X11_TURQUOISE_1, x, y, z+1.0, 15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, vw, int);
+        }
+
+        format(string, sizeof(string), "[House Garage %d]\n"WHITE"Use "YELLOW"/hpark"WHITE" to park your vehicle\nUse "YELLOW"/hunpark"WHITE" to unpark your vehicle", houseid);
+
+        if(IsValidDynamic3DTextLabel(HouseData[houseid][houseParkText3D]))
+        {
+            Streamer_SetFloatData(STREAMER_TYPE_3D_TEXT_LABEL, HouseData[houseid][houseParkText3D], E_STREAMER_X, parkx);
+            Streamer_SetFloatData(STREAMER_TYPE_3D_TEXT_LABEL, HouseData[houseid][houseParkText3D], E_STREAMER_Y, parky);
+            Streamer_SetFloatData(STREAMER_TYPE_3D_TEXT_LABEL, HouseData[houseid][houseParkText3D], E_STREAMER_Z, parkz);
+
+            Streamer_SetIntData(STREAMER_TYPE_3D_TEXT_LABEL, HouseData[houseid][houseParkText3D], E_STREAMER_WORLD_ID, vw);
+            Streamer_SetIntData(STREAMER_TYPE_3D_TEXT_LABEL, HouseData[houseid][houseParkText3D], E_STREAMER_INTERIOR_ID, int);
+
+            UpdateDynamic3DTextLabelText(HouseData[houseid][houseParkText3D], X11_TURQUOISE_1, string);
+        }
+        else
+        {
+            HouseData[houseid][houseParkText3D] = CreateDynamic3DTextLabel(string, X11_TURQUOISE_1, x, y, z+1.0, 15, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, vw, int);
         }
 
         if(IsValidDynamicPickup(HouseData[houseid][housePickup]))
         {
-            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_X, x);
-            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_Y, y);
-            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_Z, z);
+            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_X, parkx);
+            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_Y, parky);
+            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_Z, parkz);
 
             Streamer_SetIntData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_WORLD_ID, vw);
             Streamer_SetIntData(STREAMER_TYPE_PICKUP, HouseData[houseid][housePickup], E_STREAMER_INTERIOR_ID, int);
@@ -4916,6 +4949,20 @@ House_Refresh(houseid)
         else
         {
             HouseData[houseid][housePickup] = CreateDynamicPickup(1273, 23, x, y, z+0.2, vw, int);
+        }
+
+        if(IsValidDynamicPickup(HouseData[houseid][houseParkPickup]))
+        {
+            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][houseParkPickup], E_STREAMER_X, x);
+            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][houseParkPickup], E_STREAMER_Y, y);
+            Streamer_SetFloatData(STREAMER_TYPE_PICKUP, HouseData[houseid][houseParkPickup], E_STREAMER_Z, z);
+
+            Streamer_SetIntData(STREAMER_TYPE_PICKUP, HouseData[houseid][houseParkPickup], E_STREAMER_WORLD_ID, vw);
+            Streamer_SetIntData(STREAMER_TYPE_PICKUP, HouseData[houseid][houseParkPickup], E_STREAMER_INTERIOR_ID, int);
+        }
+        else
+        {
+            HouseData[houseid][houseParkPickup] = CreateDynamicPickup(1273, 23, parkx, parky, parkz+0.2, vw, int);
         }
 
         if(IsValidDynamicCP(HouseData[houseid][houseCheckpoint]))
@@ -22597,7 +22644,7 @@ CMD:edithouse(playerid, params[])
     if(sscanf(params, "ds[24]S()[128]", id, type, string))
     {
         SendSyntaxMessage(playerid, "/edithouse [id] [name]");
-        SendClientMessage(playerid, X11_YELLOW_2, "[NAMES]:"WHITE" location, intworld, interior, price, address, type, lock, resetstorage, parkslot");
+        SendClientMessage(playerid, X11_YELLOW_2, "[NAMES]:"WHITE" location, intworld, interior, price, address, type, lock, resetstorage, parkslot, garage");
         return 1;
     }
     if((id < 0 || id >= MAX_HOUSES) || !HouseData[id][houseExists])
@@ -22650,6 +22697,19 @@ CMD:edithouse(playerid, params[])
         House_Save(id);
 
         SendAdminMessage(X11_TOMATO_1, "AdmCmd: %s has adjusted the park slot of house ID: %d to %d.", ReturnName(playerid, 0), id, parkslot);
+    }
+    else if(!strcmp(type, "garage", true))
+    {
+        if(!HouseData[id][houseParkingSlot])
+            return SendErrorMessage(playerid, "This house doesn't have any parking slot.");
+            
+        GetPlayerPos(playerid, HouseData[id][houseParkPos][0], HouseData[id][houseParkPos][1], HouseData[id][houseParkPos][2]);
+        GetPlayerFacingAngle(playerid, HouseData[id][houseParkPos][3]);
+
+        House_Refresh(id);
+        House_Save(id);
+
+        SendAdminMessage(X11_TOMATO_1, "AdmCmd: %s has adjusted the garage location of house ID: %d.", ReturnName(playerid, 0), id);
     }
     else if(!strcmp(type, "price", true))
     {

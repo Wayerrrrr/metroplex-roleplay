@@ -1425,7 +1425,7 @@ CMD:houseunpark(playerid, params[])
 {
     static id = -1;
 	new Cache:execute, output[255], house_index;
-	id = House_Nearest(playerid);
+	id = House_ParkNearest(playerid);
 	
 	if(id == -1)
 		return SendErrorMessage(playerid, "You are not near any houses!");
@@ -1441,7 +1441,7 @@ CMD:houseunpark(playerid, params[])
     {
 		if(cache_num_rows())
 		{
-			strcat(output, sprintf("Model\n"));
+			strcat(output, sprintf("Vehicle Model\n"));
 			for(new i = 0; i != cache_num_rows(); i++)
 			{
 				new 
@@ -1498,7 +1498,7 @@ Dialog:HouseUnparkVehicle(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new id = g_selected_vehicle[playerid][listitem],
-			houseid = House_Nearest(playerid)
+			houseid = House_ParkNearest(playerid)
 		;
 
 		if(houseid == -1)
@@ -1538,22 +1538,55 @@ CMD:resethousepark(playerid, params[])
 
 CMD:housepark(playerid, params[])
 {
-    static
-        id = -1;
+    new
+        houseid = -1,
+		id = GetPlayerVehicleID(playerid),
+		Float:x,
+		Float:y,
+		Float:z,
+		house_index;
 
-    if(!IsPlayerInAnyVehicle(playerid) && (id = House_Nearest(playerid)) != -1 && House_IsOwner(playerid, id))
+    if((houseid = House_ParkNearest(playerid)) != -1 && House_IsOwner(playerid, houseid))
     {
-		new vehicle_list[2000], count, Float:x, Float:y, Float:z;
+		if(!IsPlayerInAnyVehicle(playerid))
+			return SendErrorMessage(playerid, "You aren't inside of any vehicle.");
 
-		strcat(vehicle_list, "Model\tDistance (m)\n");
-		
-		foreach(new vehicle : OwnedVehicles<playerid>)
+		GetVehiclePos(VehicleData[id][vehVehicleID], x, y, z);
+
+		house_index = HouseData[houseid][houseID];
+
+		if(houseid == -1)
+			return 0;
+
+		if(HouseData[houseid][houseParkingSlotUsed] >= HouseData[houseid][houseParkingSlot])
+			return SendErrorMessage(playerid, "Your house parking space is full!");
+
+		if(Vehicle_IsOwned(playerid, id))
 		{
-			GetVehiclePos(VehicleData[vehicle][vehVehicleID], x, y, z);
-			strcat(vehicle_list, sprintf("%s\t%.2f\n", GetVehicleNameByVehicle(VehicleData[vehicle][vehVehicleID]), GetPlayerDistanceFromPoint(playerid, x, y, z)));
-			g_selected_vehicle[playerid][count++] = vehicle;
+			if(VehicleData[id][vehModel] == 508)
+			{
+				foreach(new i : Player) 
+				{
+					new vw = GetPlayerVirtualWorld(i);
+					if(vw > MIN_VIRTUAL_WORLD && vw < MAX_VIRTUAL_WORLD && (vw-MIN_VIRTUAL_WORLD) == VehicleData[id][vehVehicleID])
+					{
+						SetOutsideRV(i, VehicleData[id][vehVehicleID]);					
+					}
+				}
+			}
+			HouseData[houseid][houseParkingSlotUsed]++;
+			if(HouseData[houseid][houseParkingSlotUsed] >= HouseData[houseid][houseParkingSlot])
+			{
+				HouseData[houseid][houseParkingSlotUsed] = HouseData[houseid][houseParkingSlot];
+			}
+			Vehicle_Save(id);
+
+			mysql_tquery(g_iHandle, sprintf("UPDATE server_vehicles SET `house_parking`='%d',`state`='%d' WHERE `id`='%d';", house_index, VEHICLE_STATE_HOUSEPARKED, VehicleData[id][vehIndex]));
+
+			Vehicle_Delete(id, false);
+			SendServerMessage(playerid, "You've park your vehicle on your house garage!");
+			House_Save(houseid);
 		}
-		Dialog_Show(playerid, HouseParkVehicle, DIALOG_STYLE_TABLIST_HEADERS, "House Parking", vehicle_list, "Select", "Close");
 	}
 	else SendErrorMessage(playerid, "You're not in range of your house!");
 	return 1;
